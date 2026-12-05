@@ -9,7 +9,7 @@ editor@airr.science
 5 December 2026
 AIRR Record ARR-2026-3SDH8JSK73925RXK (Version 2)
 Code & Lean 4 Archive: github.com/lluiseriksson/reflection-positivity-forgotten-order-v2
-(v1.0.4)
+(v1.0.5)
 Abstract
 A centrally balanced sequence of short Hamiltonian kicks has no first-order drift, but
 its order-dependent commutator holonomy survives when the order record is discarded.
@@ -158,19 +158,20 @@ isolation), adding an explicit matrix-block localizer formulation and an integer
 (Corollary 8.3). Table 1 summarizes the exact novelty and scope boundary against both external
 and prior AIRR literature.
 2 Retained kicks and physical echoes
-Let A = ⨁q a=1 Mda(C) be a finite-dimensional C∗-algebra equipped with the spectral (operator)
-norm ∥X∥∞ := sup∥v∥=1 ∥Xv∥, the trace norm ∥X∥1 := Tr
+Let A = ⨁q a=1 Mda(C) (with q ≥ 1 and block dimensions da ≥ 1) be a finite-dimensional
+C∗-algebra equipped with the spectral (operator) norm ∥X∥∞ := sup∥v∥=1 ∥Xv∥, the trace
+norm ∥X∥1 := Tr
 √
-X∗X, and the faithful tracial
-Hilbert–Schmidt inner product ⟨X,Y⟩ = Tr(X∗Y ) with induced norm ∥X∥2 = √ Tr(X∗X).
-For any linear superoperator Φ : A→A, we denote by ∥Φ∥2→2 := sup∥X∥2≤1 ∥Φ(X)∥2 its
-Hilbert–Schmidt operator norm and by ∥Φ∥⋄ := supk≥1 sup∥X∥1≤1 ∥(Φ⊗idMk)(X)∥1 its diamond
-(completely bounded trace) norm on A⊗Mk(C). A pinching E onto A inside a larger ambient
-matrix algebra may be inserted after every physical kick. Because we consider retained Hermitian
-generators h1,...,hm ∈A (hj = h∗ j), the restriction of E◦ Ade−iyhj ◦E to A is simply unitary
-conjugation Ade−iyhj; no inverse of a dissipative pinching is ever invoked.
+X∗X, and the faithful tracial Hilbert–Schmidt inner product ⟨X,Y⟩ =
+Tr(X∗Y ) with induced norm ∥X∥2 = √ Tr(X∗X). For any linear superoperator Φ : A→
+A, we denote by ∥Φ∥2→2 := sup∥X∥2≤1 ∥Φ(X)∥2 its Hilbert–Schmidt operator norm and by
+∥Φ∥⋄ := supk≥1 sup∥X∥1≤1 ∥(Φ ⊗ idMk)(X)∥1 its diamond (completely bounded trace) norm on
+A⊗Mk(C). A pinching E onto A inside a larger ambient matrix algebra may be inserted
+after every physical kick. Because we consider retained Hermitian generators h1,...,hm ∈A
 3
 --- Page 4 ---
+(hj = h∗ j), the restriction of E◦ Ade−iyhj ◦E to A is simply unitary conjugation Ade−iyhj; no
+inverse of a dissipative pinching is ever invoked.
 We assume central balance:
 B :=
 m∑
@@ -330,26 +331,31 @@ and multiplying by − 1 2 proves (16).
 --- Page 7 ---
 Theorem 4.2 (Physical-word expansion in two norms). Under (1)–(9), for every y∈ R,
 Ty = I + 4y4Qµ + Ry, ∥Ry∥2→2, ∥Ry∥⋄≤ (4S)6 720 |y|6. (17)
-Proof. Fix σ∈Sm. For sufficiently small |y|, the Magnus expansion [28] of Uσ,y defined in (3)
-reads
-log Uσ,y = −iyBr + y2Ω2,σ + y3Ω3,σ + y4Ω4,σ + O(y5),
-where Br = ∑m j=1 rj ∈ Z(A) is central and Ω2,σ = − 1 2 ∑ s>r[rσs,rσr] = −iHσ (since central
-zj drop out of all commutators). Because Br is central, we may factor Uσ,y = e−iyBr ˜Uσ,y
-with log ˜Uσ,y = −iy2Hσ + y3Ω3,σ + y4Ω4,σ + O(y5). By (6), U∗ σR,y = Uσ,−y = e+iyBr ˜Uσ,−y,
-where the central factors e∓iyBr cancel identically in Vσ,y = Uσ,yUσ,−y = ˜Uσ,y ˜Uσ,−y. By Baker–
-Campbell–Hausdorff, the y3 terms cancel (+y3Ω3,σ −y3Ω3,σ = 0) and the leading commutator
-[Ω2,σy2,−Ω3,σy3] enters only at O(y5), so
-log Vσ,y = −2iy2Hσ + y4K4,σ + O(y5).
-Applying AdVσ,y = exp(adlog Vσ,y) and pairing with its inverse yields
+Proof. Fix σ∈Sm. For sufficiently small |y|, the discrete Baker–Campbell–Hausdorff (equiva-
+lently, piecewise-constant Magnus [28]) expansion of Uσ,y defined in (3) reads
+log Uσ,y = −iyBr + y2Ω2,σ + y3Ω3,σ + y4Ω4,σ + y5Ω5,σ + O(y6),
+where Br = ∑m j=1 rj ∈Z(A) is central and Ω2,σ = − 1 2 ∑ s>r[rσs,rσr] = −iHσ (since central zj
+drop out of all commutators). Because Br is central, we factor Uσ,y = e−iyBr ˜Uσ,y with A(y) :=
+log ˜Uσ,y = y2Ω2,σ + y3Ω3,σ + y4Ω4,σ + y5Ω5,σ + O(y6). By (6), U∗ σR,y = Uσ,−y = e+iyBr ˜Uσ,−y,
+where the central factors e∓iyBr cancel identically in Vσ,y = ˜Uσ,y ˜Uσ,−y with B(y) := log ˜Uσ,−y =
+A(−y) = y2Ω2,σ −y3Ω3,σ + y4Ω4,σ −y5Ω5,σ + O(y6). Expanding log Vσ,y = A(y) + B(y) +
+1
+2 [A(y),B(y)] + 1 12 [A(y), [A(y),B(y)]] − 1 12 [B(y), [A(y),B(y)]] + ··· explicitly gives
+A(y) + B(y) = 2y2Ω2,σ + 2y4Ω4,σ + O(y6),
+1
+2 [A(y),B(y)] = −y5[Ω2,σ, Ω3,σ] + O(y6),
+while all triple and higher commutators start at O(y7). Hence L(y) := adlog Vσ,y = y2L2 + y4L4 +
+y5L5 + O(y6) with L2 = −2i adHσ (and L3 = 0). Pairing AdVσ,y = exp(L(y)) with its inverse
+yields
 1
 2
 (
-Rσ,y + R−1 σ,y ) = cosh(adlog Vσ,y) = I + 1 2 ad2 log Vσ,y +O(y8) = I− 2y4 ad2 Hσ +O(y6),
-where degrees 1, 2, 3 vanish identically and degree 5 vanishes because log Vσ,y has no y3 term (so
-the cross term in ad2 log Vσ,y starts at y2 ·y4 = y6). Averaging over µ gives Ty = I + 4y4Qµ + O(y6)
-as y → 0. Because y ↦→ Ty is an entire operator-valued analytic function on R, this local
-expansion uniquely identifies its exact derivatives at y = 0 through fifth order (T0 = I, T (1) 0 =
-T (2) 0 = T (3) 0 = T (5) 0 = 0, T (4) 0 = 96Qµ) for use in the global Taylor remainder below.
+Rσ,y +R−1 σ,y ) = cosh(L(y)) = I + 1 2L(y)2 +O(y8) = I + 1 2y4L2 2 +O(y6) = I−2y4 ad2 Hσ +O(y6),
+where they5 term vanishes identically because the lowest cross-terms in L(y)2 arey6(L2L4+L4L2)
+and y7(L2L5 + L5L2), while L(y)4 = O(y8). Averaging over µ gives Ty = I + 4y4Qµ + O(y6) as
+y→ 0. Because y↦→Ty is an entire operator-valued analytic function on R, this local expansion
+uniquely identifies its exact derivatives at y = 0 through fifth order (T0 = I, T (1) 0 = T (2) 0 =
+T (3) 0 = T (5) 0 = 0, T (4) 0 = 96Qµ) for use in the global Taylor remainder below.
 To bound the sixth-order Taylor remainder globally for all y∈ R, write Rσ,y = ∏2m ℓ=1 exp(yLℓ)
 as a product of 2m one-parameter unitary conjugation groups with generators Lℓ = ∓i adrjℓ .
 On both L2(A, Tr) (operator norm ∥·∥2→2) and the space of superoperators equipped with
@@ -371,13 +377,13 @@ condition (18) ensures that its spectral gap on A0 is strictly positive:
 (−Qµ)|A0
 )
 > 0, εy := (4S)6 4 · 720 y2 = 64 45 S6y2. (19)
+7
+--- Page 8 ---
 Theorem 4.3 (Finite-pulse mass control). Let A = Md(C) (d≥ 2) satisfy (1)–(9) and (18).
 Assume 0 <|y|S <π/8 (in particular y ̸= 0) and εy <γµ. Then CI is the unique fixed-point
 subspace of Ty, and denoting by λ∗(Ty) := λmax(Ty|A0 ) ∈ (0, 1) its largest nontrivial eigenvalue,
 the linearized gap ˜γy := (1 −λ∗(Ty))/(4y4) obeys
 |˜γy −γµ|≤εy. (20)
-7
---- Page 8 ---
 If in addition 4y4(γµ + εy) < 1, then the OS transfer mass
 my := − 1 4y4 log λ∗(Ty) (21)
 obeys
@@ -417,11 +423,11 @@ These kicks are traceless and balanced (∑4 j=1 hj = 0), satisfy h2 j = 3I and 
 have quotient action S = 4
 √
 3. Let µ = µunif be uniform on all 24 orders in S4.
+8
+--- Page 9 ---
 Theorem 5.1 (Exact finite-pulse tetrahedral spectrum). For every y∈ R, the complete physical
 echo transfer Ty of (25) is exactly depolarizing:
 Ty(I) = I, Ty(P ) = λ(y) P (P ∈{X,Y,Z}), (26)
-8
---- Page 9 ---
 where, with c = cos(
 √
 3 y) and s = sin(
@@ -464,8 +470,11 @@ and hence by trace cyclicity,
 Tr(Vσ,y) = Tr(Φ(Vσ,y)) = Tr
 (
 U∗ τ◦σ,yU(τ◦σ)R,y ) = Tr ( V(τ◦σ)R,y ) .
-Because reversal R = (1 4)(2 3) is even while τ = (2 3) is odd, σ ↦→ (τ ◦σ)R is a trace-
-preserving bijection from A4 onto S4 \A4.
+Because index reversal ρ := (1 4)(2 3) acting on the right (σR = σ◦ρ) is even while left
+value-transposition τ = (2 3) is odd, σ↦→ (τ◦σ)R = τ◦σ◦ρ is a trace-preserving bijection
+from A4 onto S4 \A4.
+9
+--- Page 10 ---
 Thus all 24 orders have the exact same trace as the single identity word σ = (1, 2, 3, 4). Writing
 a partial word as aI−ib·σ, left multiplication by cI∓isv·σ updates
 (a,b) ↦−→
@@ -476,8 +485,6 @@ ca∓sv·b, cb±sav±sv×b
 Iterating (34) through U(1,2,3,4),−y (sign −) and then U(1,2,3,4),y (sign +) yields scalar component
 a(c,s) = (c2 −s2)p(c,s) and therefore Tr Vσ,y = 2(c2 −s2)p(c,s) for all 24 orders (independently
 machine-checked across all 24 orders in Lean 4, Theorem tetrahedral_all_24_traces_equal).
-9
---- Page 10 ---
 Because the uniform set of all 24 orders is invariant under the tetrahedral rotation group
 A4 ⊂ SO(3), the averaged 3 × 3 Bloch matrix of Ty on span{X,Y,Z} commutes with the
 three π-rotations diag(1,−1,−1), diag(−1, 1,−1), diag(−1,−1, 1) ∈ A4—forcing all six off-
@@ -502,12 +509,12 @@ cos(2
 √
 3 y))/6 is strictly increasing on (0,π/(2
 √
-3)), and the term magnitudes of the alternating
-series cos(2
+3)), and the consecutive term-magnitude ratio
+in cos(2
 √
-3 y) = ∑∞ k=0(−1)k(12y2)k/(2k)! decrease strictly for all k≥ 1 whenever 12y2 < 12
-(which holds at both y = 0.45570 with 12y2 ≈ 2.49 and y = 0.72171 with 12y2 ≈ 6.25), truncating
-at depth K ≥ 1 yields exact rational upper and lower bounds certifying A(z(45569/100000)) <
+3 y) = ∑∞ k=0(−1)k(12y2)k/(2k)! is 12y2/((2k + 1)(2k + 2)) ≤ 12y2/12 < 1 for every
+k ≥ 1 whenever y2 < 1 (holding strictly at both y = 0.45570 and y = 0.72171), truncating at
+any depth K ≥ 1 yields exact rational upper and lower bounds certifying A(z(45569/100000)) <
 1 <A(z(45570/100000)) and A(z(72170/100000)) < 3 <A(z(72171/100000)) in pure rational
 arithmetic, proving (31) and the bracket for y1. Taylor expansion of (28) and − log λ(y)/(4y4)
 establishes (30) and (32); (33) follows from spec(Ty) = {1,λ(y),λ(y),λ(y)}.
@@ -526,6 +533,8 @@ regime where my closely tracks 64/3.
 Let T = T∗ act on a D-dimensional Hilbert space H, and let W ⪰ 0 with W ̸= 0 be a positive
 semidefinite observable weight. Define the scalar moments
 mn := Tr(WTn), n = 0, 1, 2,... (36)
+10
+--- Page 11 ---
 Write the complete spectral decomposition of T into distinct eigenvalues by separating W-visible
 and W-invisible eigenspaces:
 T =
@@ -537,8 +546,6 @@ b=1
 ˜vb ˜Pb, wa := Tr(WPa) > 0, Tr(W ˜Pb) = 0, (37)
 where v1 < ··· < vs are the distinct W-visible eigenvalues. Because W ⪰ 0 and W ̸= 0,∑s
 a=1 wa = Tr(W ) > 0, guaranteeing s≥ 1 (so s− 1 ≥ 0 is always well-defined). Every moment
-10
---- Page 11 ---
 depends exclusively on the visible spectrum:
 mn =
 s∑
@@ -581,6 +588,8 @@ vs >θ. By contrast, at θ = 0, U 0 1 = −S1, so S1 ⪰ 0 and U 0 1 ⪰ 0 force
 (0, 1) entry m2 = ∑s a=1 wav2 a vanishes, which with wa > 0 implies va = 0 for every a = 1,...,s
 (and when T ⪰ 0 is already known, U 0 0 = −m1 ≥ 0 forces m1 = ∑s a=1 wava = 0, hence va = 0
 already at depth 0).
+11
+--- Page 12 ---
 For the OS transfer Ty = e−4y4Hy (0 <|y|S <π/8), a visible mass lower bound my ≥δ is
 equivalent to va ≤ θ = e−4y4δ on A0. If W > 0 (strictly positive definite), every eigenspace
 is visible and the qualifier “visible” drops; without W > 0, it cannot: for T = diag(1/4, 3/4),
@@ -589,23 +598,22 @@ full spectral edge is 3/4.
 Forexactrationalarithmeticonapositivesemidefinitecurvature-frameoperator K = −Q⪰ 0,
 choose a rational shift x0 > 0 and define the resolvent moments
 bn := xn 0 Tr ( (K + x0I)−(n+1)) , n = 0, 1, 2,... (43)
-11
---- Page 12 ---
 This is (36) for T := x0(K + x0I)−1 ≻ 0 and W := (K + x0I)−1 ≻ 0 (strictly positive definite,
 so every eigenspace of K is visible). If K has r distinct eigenvalues on the full space, then for
 every c >−x0 (in particular every c≥ 0, ensuring θ > 0; note that K ⪰cI with c > 0 holds
 only when ker(K) = {0}) Theorem 6.1 yields
 K ⪰cI ⇐⇒ Uθ r−1 ⪰ 0, θ = x0 c + x0 > 0. (44)
-When K has a nontrivial kernel ker(K) of known dimension z = dim ker(K) (such as CI for an
-irreducible frame K = −Q on Md(C)), subtracting z/x0 from every bn removes the entire zero
+When K ̸= 0 has a nontrivial kernel ker(K) of known dimension z = dim ker(K) (such as CI for
+an irreducible frame K = −Q on Md(C)), subtracting z/x0 from every bn removes the entire zero
 eigenspace and isolates the moments of K|ker(K)⊥, so (44) certifies K|ker(K)⊥ ⪰cI at complete
-depth r+ − 1, where r+ is the number of distinct nonzero eigenvalues of K. (If only a proper
-z-dimensional subspace of ker(K) is subtracted, an unprojected zero eigenvalue remains and
-increases the distinct eigenvalue count by 1.) Whenever K, x0, and c are rational, every moment
-bn and localizer Uθ N is exact rational: exact LDL⊤ certifies positivity, while a single rational
-vector q with q⊤Uθ Nq < 0 refutes K ⪰cI. Note that when the full matrix K is directly available
-in memory, direct exact LDL⊤ of K−cI is simpler; the value of (44) is that it operates solely
-from scalar trace/correlator moments bn without requiring access to the matrix entries of K.
+depth r+ − 1 ≥ 0, where r+ ≥ 1 is the number of distinct nonzero eigenvalues of K. (If only a
+proper z-dimensional subspace of ker(K) is subtracted, an unprojected zero eigenvalue remains
+and increases the distinct eigenvalue count by 1.) Whenever K, x0, and c are rational, every
+moment bn and localizer Uθ N is exact rational: exact LDL⊤ certifies positivity, while a single
+rational vector q with q⊤Uθ Nq < 0 refutes K ⪰cI. Note that when the full matrix K is directly
+available in memory, direct exact LDL⊤ of K−cI is simpler; the value of (44) is that it operates
+solely from scalar trace/correlator moments bn without requiring access to the matrix entries of
+K.
 7 An exact rational four-kick certificate
 Consider the balanced, non-regular four-kick qubit configuration hj = vj ·σ with
 v1 = (1, 0, 0), v2 = (0, 1, 0), v3 = (0, 0, 1), v4 = (−1,−1,−1). (45)
@@ -633,6 +641,8 @@ U 3/8 1 =
 81/21296 243/234256
 )
 ⪰ 0, det U 3/8 1 = 0, (48)
+12
+--- Page 13 ---
 and clearing the common denominator 234256 gives the exact sum-of-squares certificate
 234256 q⊤U 3/8 1 q = 27 (11q0 + 3q1)2 ≥ 0 ∀q = (q0,q1)⊤∈ R2.
 For the false gap claim c = 4, hence θ = 2 4+2 = 1 3 , the localizer is
@@ -651,17 +661,17 @@ q =
 satisfies q⊤U 1/3 1 q = − 1 64 < 0. (49)
 No floating-point eigensolver or tolerance enters either certificate; the vanishing determinant
 in (48) reflects the sharpness of the true spectral edge 10/3.
-12
---- Page 13 ---
 8 Finite-sample Gaussian sketches and integer-step reduction
 Exact moments are available in symbolic models, whereas empirically estimated correlators are
 statistically correlated across time lags. We now record an explicit finite-sample observation
 model—adapted from [23, 24]—showing what survives sampling noise with exact non-asymptotic
 type-I control, together with a purely integer-step reduction.
 Let T = T⊤⪰ 0 be a real symmetric positive semidefinite operator on a finite-dimensional
-real Hilbert space HR (such as the real symmetric matrix representation of a positive Hermitian
-transfer operator on A), so Tk/2 is well-defined and symmetric for every integer k≥ 0. Fix p≥ 1
-real probe vectors ψ1,...,ψp ∈HR, and for a fixed localizer depth N ≥ 0 set uk,a := Tk/2ψa
+real Hilbert space HR, so Tk/2 is well-defined and symmetric for every integer k≥ 0. (Specifically,
+for the Hermiticity-preserving, Hilbert–Schmidt self-adjoint transfer operator Ty of Theorem 3.1,
+restricting to the real subspace HR := Asa = {X ∈A : X = X∗} with real inner product
+⟨X,Y⟩R = Tr(XY ) yields a real symmetric positive semidefinite operator T = T⊤⪰ 0.) Fix
+p≥ 1 real probe vectors ψ1,...,ψp ∈HR, and for a fixed localizer depth N ≥ 0 set uk,a := Tk/2ψa
 (k = 0,..., 2N + 1; a = 1,...,p). Draw n independent standard Gaussian ambient vectors
 g1,...,gn ∼N (0,IHR ), observe the ˜d-dimensional sketch vectors ( ˜d := (2N + 2)p)
 zr,k,a := ⟨gr,uk,a⟩, zr i.i.d.∼ N (0,K), r = 1,...,n, (50)
@@ -692,6 +702,8 @@ j=0
 TjΨqj
 ⟩
 ≥ 0 whenever 0 ⪯T ⪯θI. (52)
+13
+--- Page 14 ---
 Theorem 8.1 (Wishart–Loewner confidence band). Let ˜d = (2N + 2)p, 0 <α< 1, and assume
 η :=
 √ ˜d + √ 2 log(2/α)√n < 1, a := (1 + η)−2, b := (1 −η)−2. (53)
@@ -710,8 +722,6 @@ Choosing t =
 2 log(2/α), squaring, dividing by n, and applying congruence by K1/2 yields
 (1 −η)2K ⪯ ˆΣn ⪯ (1 + η)2K on an event of probability at least 1 −α. Multiplying by the
 positive scalars a,b gives (54). Invertibility of K is never used.
-13
---- Page 14 ---
 To test the null hypothesis H0 : 0 ⪯T ⪯θI, check feasibility of the semidefinite program
 ∃Q = Q⊤∈ R ˜d× ˜d such that aˆΣn ⪯Q⪯bˆΣn and Uθ N(Q) ⪰ 0, (55)
 and reject H0 if and only if (55) is infeasible.
@@ -735,12 +745,14 @@ upper edge θ2, noting that on [0,∞) the scalar spectral inequality v≤θ ⇐
 Note also that adding cross-lag symmetry constraints Qk,ℓ = B(k+ℓ)/2(Q) (for even k + ℓ) to (55)
 retains feasibility of Q = K and can tighten statistical power; finite-sample power analysis is left
 outside the present scope.
+14
+--- Page 15 ---
 9 Machine-checked Lean 4, zero-float SymPy, and numerical
 verification
 Every finite algebraic, combinatorial, tetrahedral polynomial, and rational Hausdorff layer
 of this manuscript is independently verified across three complementary artifacts archived at
 https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2 (MIT
-license, release tag v1.0.4, automated GitHub Actions CI); the continuous-variable functional-
+license, release tag v1.0.5, automated GitHub Actions CI); the continuous-variable functional-
 calculus, Magnus/Taylor remainder, and Gaussian-concentration steps are proved analytically in
 Sections 3, 4, and 8:
 1. Standalone zero-Mathlib Lean 4.36.0 formalization (34 exported theorems over Z,
@@ -757,22 +769,6 @@ and (32), the zero-float rational bracket (31), rational localizers (48)–(49),
 eigenspace and nonnormal counterexamples. Output data/exact_certificates.json
 SHA-256:
 fde2389462f55c214244c80637f2489d97e1a616b0095543b7fa1cadfb184da2.
-14
---- Page 15 ---
-Table 2: Summary of the standalone zero-Mathlib Lean 4.36.0 formalization (34 exported
-theorems, zero sorry, zero warnings, zero custom axioms; covers finite algebraic, combinatorial,
-tetrahedral polynomial, and rational Hausdorff layers).
-Lean 4 Module Thms. Machine-Checked Claims
-ReflectionPositivityCore.lean 10 Site/link reflection identities (Cor. 3.2); S3/S4 covariances &
-noncommutative central-balance reduction (Prop. 4.1);
-(4S)6/(4 · 720) = 64 45 S6; v≤θ⇔v2 ≤θ2 (Cor. 8.3)
-TetrahedralCertificate.lean 13 All 24 traces = 2(c2 −s2)p(c,s); full 3 × 3 Bloch isotropy;
-anti-automorphism Φ; Tr V = 2 −A(z) & (A− 3)(A− 1)
-factorization; SOS A′(z) > 0; A(1/3) = 320/81;
-z0 ∈ (0.16796, 0.16797) & z1 ∈ (0.30019, 0.30020)
-HausdorffCertificates.lean 11 Quadratic forms (41)–(42); sufficiency & Lagrange necessity
-(Thm. 6.1); exact 3G, spectrum, b0 ...b4, SOS PSD U 3/8 1 ,
-refutation − 1 64 ; Jordan blindness
 3. Deterministic numerical and Monte Carlo audit (src/numerical_audit.py, seed
 20261205):
 • Tetrahedral 48-pulse sweep (y∈ [0.01, 0.48]): maximum operator-norm discrepancy
@@ -798,6 +794,22 @@ nonunitary, breaking inverse pairing and the phase-diameter proof.
 generally produce a self-adjoint transfer operator Ty.
 3. Uniqueness of fixed state: Strict transfer positivity alone does not exclude nontrivial fixed
 observables; Theorem 4.3 requires both irreducibility (18) and εy <γµ.
+15
+--- Page 16 ---
+Table 2: Summary of the standalone zero-Mathlib Lean 4.36.0 formalization (34 exported
+theorems, zero sorry, zero warnings, zero custom axioms; covers finite algebraic, combinatorial,
+tetrahedral polynomial, and rational Hausdorff layers).
+Lean 4 Module Thms. Machine-Checked Claims
+ReflectionPositivityCore.lean 10 Site/link reflection identities (Cor. 3.2); S3/S4 covariances &
+noncommutative central-balance reduction (Prop. 4.1);
+(4S)6/(4 · 720) = 64 45 S6; v≤θ⇔v2 ≤θ2 (Cor. 8.3)
+TetrahedralCertificate.lean 13 All 24 traces = 2(c2 −s2)p(c,s); full 3 × 3 Bloch isotropy;
+anti-automorphism Φ; Tr V = 2 −A(z) & (A− 3)(A− 1)
+factorization; SOS A′(z) > 0; A(1/3) = 320/81;
+z0 ∈ (0.16796, 0.16797) & z1 ∈ (0.30019, 0.30020)
+HausdorffCertificates.lean 11 Quadratic forms (41)–(42); sufficiency & Lagrange necessity
+(Thm. 6.1); exact 3G, spectrum, b0 ...b4, SOS PSD U 3/8 1 ,
+refutation − 1 64 ; Jordan blindness
 4. Visibility to W: Theorem 6.1 certifies only the W-visible spectrum. Full spectral claims
 require W > 0 (as in the resolvent (43)) or an independent visibility guarantee.
 5. One-sided falsification below complete depth: Passing Uθ N ⪰ 0 at N <s− 1 is not evidence
@@ -811,8 +823,31 @@ tors. For any shear M ∈ R, AM =
 has the exact same resolvent traces Tr((AM +
 x0I)−n) = 2(1 + x0)−n as I2 (with the integer/cleared-denominator upper-triangular
 identity machine-checked in Lean 4, Theorem nonnormal_resolvent_trace_blind), even
-15
---- Page 16 ---
+though e−tAM exhibits arbitrarily large transient growth as |M| increases. Our certificates
+apply strictly to self-adjoint K ⪰ 0.
+7. Gaussian sketch scope: Theorem 8.1 and Corollaries 8.2–8.3 are exact for independent,
+known-zero-mean Gaussian sketches; they do not cover Markov-correlated trajectories,
+non-Gaussian noise, or estimated means.
+8. Finite-dimensionality: The OS Hamiltonian Hy, exponential transfer clustering (23), and
+finite nuclear mixing index (24) are finite-dimensional. No thermodynamic limit, spatial
+locality theorem, AQFT split inclusion, or continuum Yang–Mills mass gap is claimed.
+11 Conclusion
+Forgotten quantum order generates more than an asymptotic double-commutator diffusion. At
+finite pulse, reversal-symmetric physical echoes form a Hilbert–Schmidt self-adjoint random-
+unitary transfer operator obeying cos(4|y|S)I ≤ Ty ≤ I on |y|S < π/8, producing site- and
+link-reflection positivity, a finite-dimensional OS Hamiltonian Hy for 0 <|y|S <π/8, exponential
+clustering, and a finite nuclear mixing index before any scaling limit. The fourth-order physical
+expansion bounds the remainder in both diamond and Hilbert–Schmidt norms and connects the
+OS mass to the curvature-frame gap at order O(y2).
+For the regular tetrahedral four-kick loop, A4 symmetry and an explicit trace-preserving
+anti-automorphism solve all 24 orders in closed form, isolating the exact positivity threshold
+y0 ∈ (0.45569, 0.45570) and showing an eightfold margin over the universal window. The
+finite-depth Hausdorff layer turns spectral-edge claims into auditable exact rational certificates
+(certifying 10/3 and refuting 4 with exact witness value −1/64), while the Wishart–Loewner
+band—including its purely integer-step T 2 reduction—provides exact non-asymptotic type-I
+control under Gaussian sketches.
+16
+--- Page 17 ---
 0.0 0.1 0.2 0.3 0.4 0.5
 physical pulse y
 −0.2
@@ -879,35 +914,10 @@ through y4 converging to the sharp curvature-frame gap 64/3. (c) Exact exponenti
 the finite nuclear mixing index νy(n) = 3λ(y)n. (d) Least eigenvalue λmin(Uθ 1 ) of the degree-one
 upper Hausdorff localizer across claimed frame gaps c, vanishing at the true gap 10/3 and turning
 strictly negative for c> 10/3 (including the refuted claim c = 4).
-though e−tAM exhibits arbitrarily large transient growth as |M| increases. Our certificates
-apply strictly to self-adjoint K ⪰ 0.
-7. Gaussian sketch scope: Theorem 8.1 and Corollaries 8.2–8.3 are exact for independent,
-known-zero-mean Gaussian sketches; they do not cover Markov-correlated trajectories,
-non-Gaussian noise, or estimated means.
-8. Finite-dimensionality: The OS Hamiltonian Hy, exponential transfer clustering (23), and
-finite nuclear mixing index (24) are finite-dimensional. No thermodynamic limit, spatial
-locality theorem, AQFT split inclusion, or continuum Yang–Mills mass gap is claimed.
-11 Conclusion
-Forgotten quantum order generates more than an asymptotic double-commutator diffusion. At
-finite pulse, reversal-symmetric physical echoes form a Hilbert–Schmidt self-adjoint random-
-unitary transfer operator obeying cos(4|y|S)I ≤ Ty ≤ I on |y|S < π/8, producing site- and
-link-reflection positivity, a finite-dimensional OS Hamiltonian Hy for 0 <|y|S <π/8, exponential
-clustering, and a finite nuclear mixing index before any scaling limit. The fourth-order physical
-expansion bounds the remainder in both diamond and Hilbert–Schmidt norms and connects the
-OS mass to the curvature-frame gap at order O(y2).
-16
---- Page 17 ---
-For the regular tetrahedral four-kick loop, A4 symmetry and an explicit trace-preserving
-anti-automorphism solve all 24 orders in closed form, isolating the exact positivity threshold
-y0 ∈ (0.45569, 0.45570) and showing an eightfold margin over the universal window. The
-finite-depth Hausdorff layer turns spectral-edge claims into auditable exact rational certificates
-(certifying 10/3 and refuting 4 with exact witness value −1/64), while the Wishart–Loewner
-band—including its purely integer-step T 2 reduction—provides exact non-asymptotic type-I
-control under Gaussian sketches.
 Reproducibility. All Lean 4 proofs, AST-audited zero-float SymPy verifiers, numerical
 benchmarks, figure-generation scripts, frozen JSON certificates, and continuous-integration
 workflows are publicly archived under the MIT license at https://github.com/lluiseriksson/
-reflection-positivity-forgotten-order-v2 (tag v1.0.4). One-command reproduction
+reflection-positivity-forgotten-order-v2 (tag v1.0.5). One-command reproduction
 compiles all three Lean 4.36.0 modules with -DwarningAsError=true, runs AuditAxioms.lean,
 regenerates all JSON certificates and Figure 1, and executes pytest -W error.
 AI assistance disclosure. Directed by Lluis Eriksson, who verified every mathematical
@@ -917,6 +927,8 @@ Lean 4 formalization, symbolic/numerical verification scripts, plotting, and man
 References
 [1] K. Osterwalder and R. Schrader. Axioms for Euclidean Green’s functions. Commun. Math.
 Phys., 31:83–112, 1973.
+17
+--- Page 18 ---
 [2] K. Osterwalder and R. Schrader. Axioms for Euclidean Green’s functions II. Commun.
 Math. Phys., 42:281–305, 1975.
 [3] M. Lüscher. Construction of a selfadjoint, strictly positive transfer matrix for Euclidean
@@ -937,8 +949,6 @@ Math. Soc., 352:2825–2855, 2000.
 correlators, 2025. https://arxiv.org/abs/2511.08560.
 [12] M. L. Wagman. Lanczos algorithm, the transfer matrix, and the signal-to-noise problem.
 Phys. Rev. Lett., 134:241901, 2025.
-17
---- Page 18 ---
 [13] K. R. Davidson and S. J. Szarek. Local operator theory, random matrices and Banach spaces.
 In Handbook of the Geometry of Banach Spaces, volume 1, pages 317–366. North-Holland,
 2001.
@@ -959,6 +969,8 @@ ARR-2026-4F7SF8FXM18ANAXH/.
 for matrix-polynomial and linear-phase MIMO FIR filters. AIRR Record
 ARR-2026-26MRFNJPNM82XVWG, 2026. https://airr.science/papers/
 ARR-2026-26MRFNJPNM82XVWG/.
+18
+--- Page 19 ---
 [19] L. Eriksson. Noncommuting block measurements generate quantum diffusion: A three-
 obstruction convergence hierarchy, a noncommutative connectivity gap, and exact algebraic
 architectures. AIRR Record ARR-2026-3A3YP2CEH79D4RV0, 2026. https://airr.
@@ -983,8 +995,6 @@ AIRR Record ARR-2026-7X5XX0CBE19MXVSZ, 2026. https://airr.science/papers/
 ARR-2026-7X5XX0CBE19MXVSZ/.
 [25] R. Bhatia. Matrix Analysis, volume 169 of Graduate Texts in Mathematics. Springer, New
 York, 1997.
-18
---- Page 19 ---
 [26] G. Lindblad. On the generators of quantum dynamical semigroups. Commun. Math. Phys.,
 48:119–130, 1976.
 [27] V. Gorini, A. Kossakowski, and E. C. G. Sudarshan. Completely positive dynamical
