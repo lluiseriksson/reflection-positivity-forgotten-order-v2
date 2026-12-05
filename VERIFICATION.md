@@ -3,7 +3,7 @@
 - **Manuscript:** *Reflection Positivity and Exact Gap Certificates from Forgotten Quantum Order* (Version 2)
 - **Author:** Lluis Eriksson, Independent Researcher, Östersund, Sweden (`editor@airr.science`)
 - **Canonical AIRR URL:** https://airr.science/papers/ARR-2026-3SDH8JSK73925RXK/
-- **Repository:** https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2 (tag `v1.0.3`)
+- **Repository:** https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2 (tag `v1.0.4`)
 
 ## 1. Standalone Zero-Mathlib Lean 4.36.0 Audit
 - Compiler: `Lean (version 4.36.0, x86_64-unknown-linux-gnu, Release)`
