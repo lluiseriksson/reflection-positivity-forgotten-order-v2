@@ -9,7 +9,7 @@ editor@airr.science
 5 December 2026
 AIRR Record ARR-2026-3SDH8JSK73925RXK (Version 2)
 Code & Lean 4 Archive: github.com/lluiseriksson/reflection-positivity-forgotten-order-v2
-(v1.0.2)
+(v1.0.3)
 Abstract
 A centrally balanced sequence of short Hamiltonian kicks has no first-order drift, but
 its order-dependent commutator holonomy survives when the order record is discarded.
@@ -19,19 +19,21 @@ averaged channel Ty is a Hilbert–Schmidt self-adjoint random-unitary transfer 
 quotient action S = ∑m j=1 dist(hj,Z(A)), it obeys the nonperturbative operator inequality
 cos(4|y|S) I ≤Ty ≤I, |y|S < π 8 .
 Consequently both site- and link-reflection forms are positive semidefinite, and for every
-nonzero pulse 0 < |y|S < π/8 the operator Hy = −(4y4)−1 log Ty ≥ 0 is a well-defined
-finite-dimensional Osterwalder–Schrader Hamiltonian. The physical transfer admits the
-quantitative fourth-order expansion
+nonzero pulse 0 <|y|S <π/8 the operator Hy = −(4y4)−1 log Ty ≥ 0 is a well-defined finite-
+dimensional Osterwalder–Schrader Hamiltonian (in the operatorial transfer sense, without
+claiming an infinite-volume field theory). The physical transfer admits the quantitative
+fourth-order expansion
 Ty = I + 4y4Qµ + Ry, ∥Ry∥2→2, ∥Ry∥⋄≤ (4S)6 720 |y|6,
 where Qµ = − 1 2 ∑ σµ(σ) ad2 Hσ, specializing under the uniform permutation law via an
 exact central-balance cross-term reduction to Q = − 1 24 ∑ j<k ad2 Cjk. Under irreducibility of
 {Hσ : µ(σ) > 0}, the transfer mass my converges at order O(y2) to the curvature-frame gap
-γµ = λmin((−Qµ)|A0 ) with an explicit nonperturbative error bound.
+γµ = λmin((−Qµ)|A0 ) with an explicit finite-pulse error bound (effective whenever εy <γµ).
 For the regular tetrahedral four-kick qubit loop we solve the finite-pulse transfer completely
 for all y∈ R. A conceptual A4-rotation and trace-preserving anti-automorphism symmetry
 proves that all 24 orders share the common trace Tr Vσ,y = 2(c2 −s2)p(c,s) = 2 −A(s2)
-modulo c2 + 3s2 = 1, where A(z) = 512z4 − 256z3 + 64z2. The averaged channel is strictly
-depolarizing with nontrivial eigenvalue
+modulo c2 + 3s2 = 1, where A(z) = 512z4 − 256z3 + 64z2. The averaged channel is exactly
+depolarizing on the Bloch sector for every y, with scalar eigenvalue λ(y) (strictly positive on
+[0,y0), zero at y0, and negative on (y0,y1)) given by
 λ(y) = 4(c2 −s2)2p(c,s)2 − 1 3 = (A(s2) − 3)(A(s2) − 1) 3 ,
 with c = cos(
 √
@@ -42,11 +44,11 @@ with c = cos(
 3, and p(c,s) = c6 + 13c4s2 + 35c2s4 + 79s6. Sum-of-
 squares monotonicity of A′(z) and zero-float rational bounds isolate its smallest positive zero
 at 0.45569 < y0 < 0.45570 (y0 = 0.455698535295322 ..., solving A(s2) = 1; a second zero
-solving A(s2) = 3 lies at 0.72170 <y1 < 0.72171), and for 0 <y <y0 its OS mass expands
-as my = 64 3 − 128y2 + 46528 45 y4 − 276096 35 y6 + O(y8).
 1
 AIRR.SCIENCE  ·  ARR-2026-3SDH8JSK73925RXK v2  [Quantum Physics]  5 Dec 2026
 --- Page 2 ---
+solving A(s2) = 3 lies at 0.72170 <y1 < 0.72171), and for 0 <y <y0 its OS mass expands
+as my = 64 3 − 128y2 + 46528 45 y4 − 276096 35 y6 + O(y8).
 Finally, we convert the spectral-edge question into a complete finite-depth Hausdorff
 certificate for a self-adjoint operator T observed through W ⪰ 0 (W ̸= 0). If T has s≥ 1
 distinct W-visible eigenvalues, moments through degree 2s− 1 certify visible support in
@@ -95,7 +97,6 @@ We do not claim originality for the general OS reconstruction theorem [1, 2], ge
 lattice transfer-matrix constructions [3], tracial detailed balance [6, 7], truncated moment
 localizers [8, 10], or Gaussian extreme-singular-value concentration [13, 14]. Cho et al. [11]
 combine reflection positivity with semidefinite constraints for Euclidean two-point correlators,
-and Wagman [12] develops transfer-matrix spectral extraction via Lanczos methods. Our
 2
 --- Page 3 ---
 Table 1: Positioning of this manuscript (Version 2) relative to external literature and prior AIRR
@@ -138,6 +139,7 @@ Hausdorff tests
 Explicit diagonal-block localizer feasibility
 test for singular K (Thm. 8.1) and
 integer-step T 2 sketch reduction (Cor. 8.3)
+and Wagman [12] develops transfer-matrix spectral extraction via Lanczos methods. Our
 contribution is the architecture-specific chain
 forgotten-order echo =⇒ positive Ty =⇒ controlled mass my =⇒ exact gap certificate,
 together with the exact all-pulse tetrahedral spectrum and its machine-checked verification
@@ -156,12 +158,12 @@ isolation), adding an explicit matrix-block localizer formulation and an integer
 (Corollary 8.3). Table 1 summarizes the exact novelty and scope boundary against both external
 and prior AIRR literature.
 2 Retained kicks and physical echoes
-Let A = ⨁q a=1 Mda(C) be a finite-dimensional C∗-algebra equipped with the faithful tracial
-Hilbert–Schmidt inner product ⟨X,Y⟩ = Tr(X∗Y ) and induced norm ∥X∥2 = √ Tr(X∗X). A
-pinching E onto Ainside a larger ambient matrix algebra may be inserted after every physical kick.
-Because we consider retained Hermitian generators h1,...,hm ∈A (hj = h∗ j), the restriction of
-E◦ Ade−iyhj ◦E to A is simply unitary conjugation Ade−iyhj; no inverse of a dissipative pinching
-is ever invoked.
+Let A = ⨁q a=1 Mda(C) be a finite-dimensional C∗-algebra equipped with the spectral (operator)
+norm ∥X∥∞ := sup∥v∥=1 ∥Xv∥ and the faithful tracial Hilbert–Schmidt inner product ⟨X,Y⟩ =
+Tr(X∗Y ) with induced norm ∥X∥2 = √ Tr(X∗X). A pinching E onto A inside a larger ambient
+matrix algebra may be inserted after every physical kick. Because we consider retained Hermitian
+generators h1,...,hm ∈A (hj = h∗ j), the restriction of E◦ Ade−iyhj ◦E to A is simply unitary
+conjugation Ade−iyhj; no inverse of a dissipative pinching is ever invoked.
 We assume central balance:
 B :=
 m∑
@@ -221,29 +223,26 @@ Ty =
 µ(σ) Rσ,y + R∗ σ,y
 2 ,
 which is manifestly self-adjoint.
-For each order σ, write Vσ,y = e−iA2m ···e−iA1 as the product of 2m unitary exponentials in
-A with Hermitian generators Aℓ = ±yrjℓ ∈A satisfying ∑2m ℓ=1 ∥Aℓ∥∞ = 2|y|S. Construct the
-continuous, piecewise real-analytic unitary path W (t) ∈U(A) (t∈ [0, 2m]) starting at W (0) = I
-and setting W (ℓ− 1 + s) := e−isAℓW (ℓ− 1) on each subinterval s∈ [0, 1] (ℓ = 1,..., 2m), so
-W (2m) = Vσ,y. On each simple block Mda(C) and each subinterval s∈ [0, 1], s↦→W (a)(ℓ−1 + s)
-is a real-analytic one-parameter family of unitary matrices; by Rellich’s analytic perturbation
-theorem for normal/unitary families [25, Ch. II, §6.1] (see also [26, Ch. VI] for unitary eigenangle-
-spread bounds), there exist real-analytic eigenangle branches θp(s) ∈ R and orthonormal
-eigenvectors up(s) satisfying W (t)up(t) = e−iθp(t)up(t). Differentiating on the ℓ-th subinterval
-gives
-(−iAℓW )up + Wu′ p = −iθ′ pe−iθpup + e−iθpu′ p.
-Taking the inner product with Wup = e−iθpup and using unitarity ⟨Wup,Wu′ p⟩ = ⟨up,u′ p⟩
-cancels the eigenvector-derivative terms identically, yielding
-θ′ p(t) = ⟨W (t)up(t), AℓW (t)up(t)⟩ =⇒ |θ′ p(t)|≤∥Aℓ∥∞.
-Inductively across the junctions t = ℓ, matching the multiset of eigenvalues continuously (even
-when degenerate eigenvectors rotate within an eigenspace at a junction) keeps every lifted
-eigenangle inside [−∑ℓ r=1 ∥Ar∥∞, ∑ℓ r=1 ∥Ar∥∞] ⊂ (−π/4,π/4), eliminating any 2π branch
-ambiguity. At t = 2m, every eigenvalue e−iκp of Vσ,y therefore satisfies |κp|≤ 2|y|S <π/4 <π,
-so Vσ,y = e−iKσ,y for a Hermitian Kσ,y ∈ A with spectral oscillation |κp −κq| ≤ 4|y|S <
-π/2. Choosing an orthonormal eigenbasis {|p⟩} of Kσ,y adapted to the block decomposition
-A = ⨁q a=1 Mda(C), the intra-block matrix units |p⟩⟨q| form an orthonormal eigenbasis of 1
-2 (AdVσ,y + Ad∗ Vσ,y) on L2(A, Tr) with eigenvalues cos(κp−κq) ∈ [cos(4|y|S), 1]. Convex averaging
-over µ yields (10).
+For each order σ, write Vσ,y = e−iA2m ···e−iA1 as the product of 2m unitary exponentials in A
+with Hermitian generators Aℓ = ±yrjℓ ∈A satisfying β2m := ∑2m ℓ=1 ∥Aℓ∥∞ = 2|y|S <π/4 <π/2.
+We prove by induction on ℓ∈{1,..., 2m} that every eigenvalue e−iκ (κ∈ (−π,π]) of the partial
+product Wℓ := e−iAℓ ···e−iA1 satisfies |κ|≤βℓ := ∑ℓ r=1 ∥Ar∥∞ (a self-contained numerical-range
+proof of the standard spectral-arc bound for products of unitaries; cf. [25, Ch. VI]). For ℓ = 1,
+every eigenvalue of e−iA1 has phase in [−∥A1∥∞,∥A1∥∞]. For the induction step ℓ ≥ 2, put
+U := e−iAℓ and V := Wℓ−1, and let UVu = e−iκu with ∥u∥ = 1 and κ ∈ (−π,π]. Then
+eiκUu = V∗u, so taking the inner product with u gives
+eiκ⟨u,Uu⟩ = ⟨u,V∗u⟩.
+Because U is unitary with eigenphases in [−∥Aℓ∥∞,∥Aℓ∥∞] ⊂ (−π/4,π/4), its numerical
+range lies in the convex hull of the corresponding open right-half-plane arc, so Re⟨u,Uu⟩≥
+cos(∥Aℓ∥∞) > 0, ⟨u,Uu⟩̸= 0, and | arg⟨u,Uu⟩|≤∥Aℓ∥∞. By the induction hypothesis, V∗ is uni-
+tary with eigenphases in [−βℓ−1,βℓ−1] ⊂ (−π/4,π/4), so ⟨u,V∗u⟩̸= 0 and | arg⟨u,V∗u⟩|≤βℓ−1.
+Taking principal arguments in eiκ = ⟨u,V∗u⟩/⟨u,Uu⟩ immediately yields |κ|≤∥Aℓ∥∞ + βℓ−1 =
+βℓ <π/4 without any 2π ambiguity.
+At ℓ = 2m, every eigenvalue e−iκp of Vσ,y satisfies |κp|≤ 2|y|S <π/4 <π, so Vσ,y = e−iKσ,y
+for a Hermitian Kσ,y ∈A with spectral oscillation |κp −κq|≤ 4|y|S < π/2. Choosing an
+orthonormal eigenbasis {|p⟩} of Kσ,y adapted to the block decomposition A = ⨁q a=1 Mda(C), the
+intra-block matrix units |p⟩⟨q| form an orthonormal eigenbasis of 1 2 (AdVσ,y + Ad∗ Vσ,y) on L2(A, Tr)
+with eigenvalues cos(κp −κq) ∈ [cos(4|y|S), 1]. Convex averaging over µ yields (10).
 Notice that Ty = T∗ y is tracial detailed balance with respect to the tracial GNS inner product;
 it should not be confused with KMS detailed balance at a nontrivial Gibbs state [6, 7].
 Corollary 3.2 (Site and link reflection forms and OS Hamiltonian). Under the hypotheses of
@@ -270,12 +269,12 @@ is a well-defined finite-dimensional Osterwalder–Schrader Hamiltonian on L2(A,
 Proof. Since Ty = T∗ y > 0, T 1/2 y is well-defined and self-adjoint, and ⟨Xp,Tp+q y Xq⟩ =
 ⟨Tp yXp,Tq yXq⟩, yielding (11) and similarly (12). Since 0 < cos(4|y|S)I ≤Ty ≤I, the functional
 calculus gives − log Ty ≥ 0, and division by 4y4 > 0 is valid for y̸= 0.
-5
---- Page 6 ---
 Remark 3.3 (Scope). Equations (11)–(12) establish finite-dimensional operatorial transfer-
 reflection positivity. They do not by themselves construct a local Euclidean field measure
 or an infinite-volume relativistic QFT; in particular, the transfer mass analyzed below is a
 finite-dimensional spectral gap, not the Yang–Mills mass gap.
+5
+--- Page 6 ---
 4 From the physical transfer to the curvature-frame gap
 Define the pairwise Hermitian commutators Cjk := i[hj,hk] = i[rj,rk] (satisfying Ckj = −Cjk
 and Cjj = 0) and the order-dependent second-order Magnus Hamiltonian
@@ -283,7 +282,7 @@ Hσ := −i 2 ∑ 1≤r<s≤m [hσs,hσr] = 1 2 ∑ 1≤j<k≤m ϵσ(j,k) Cjk, (
 where ϵσ(j,k) = +1 if j precedes k in σ (σ−1(j) <σ−1(k)) and −1 if k precedes j. Define the
 negative semidefinite curvature-frame generator
 Qµ := −1 2 ∑ σ∈Sm µ(σ) ad2 Hσ . (15)
-Eachterm− 1 2 ad2 Hσ isatracialGKLSLindbladgenerator[27,28]. Undertheuniformpermutation
+Eachterm− 1 2 ad2 Hσ isatracialGKLSLindbladgenerator[26,27]. Undertheuniformpermutation
 law µunif(σ) = 1/m!, central balance induces an exact cancellation reducing Qµunif to a diagonal
 sum over pairs.
 Proposition 4.1 (Uniform-law cross-term reduction via central balance). Under central bal-
@@ -321,12 +320,12 @@ Now invoke central balance (1): for every a, ∑ c̸=aCac = i [ ha,∑ c̸=ahc ]
 c/∈{a,b}Cac = −Cab. Substituting this identity into the triple sum collapses it to −∑ a̸=b ad2 Cab
 (without requiring any commutativity among the adCab), leaving
 E[ad2 Hσ] = 1 16 ( 2 − 4 3 )∑ a̸=b ad2 Cab = 1 12 ∑ 1≤j<k≤m ad2 Cjk,
+and multiplying by − 1 2 proves (16).
 6
 --- Page 7 ---
-and multiplying by − 1 2 proves (16).
 Theorem 4.2 (Physical-word expansion in two norms). Under (1)–(9), for every y∈ R,
 Ty = I + 4y4Qµ + Ry, ∥Ry∥2→2, ∥Ry∥⋄≤ (4S)6 720 |y|6. (17)
-Proof. Fix σ∈Sm. For sufficiently small |y|, the Magnus expansion [29] of Uσ,y defined in (3)
+Proof. Fix σ∈Sm. For sufficiently small |y|, the Magnus expansion [28] of Uσ,y defined in (3)
 reads
 log Uσ,y = −iyBr + y2Ω2,σ + y3Ω3,σ + y4Ω4,σ + O(y5),
 where Br = ∑m j=1 rj ∈ Z(A) is central and Ω2,σ = − 1 2 ∑ s>r[rσs,rσr] = −iHσ (since central
@@ -391,7 +390,7 @@ and writing Ω(X) = Tr(X)I/d for the ergodic projection, the finite nuclear mix
 d2 ∑
 r=2
 λr(Ty)n ≤ (d2 − 1) e−4y4myn. (24)
-This is a finite-dimensional trace-class mixing proxy (cf. [30]), not an infinite-volume Type III
+This is a finite-dimensional trace-class mixing proxy (cf. [29]), not an infinite-volume Type III
 split-inclusion theorem.
 Proposition 4.4 (Gaussian Hamiltonian realization of the uniform limit). Let Ljk := Cjk/
 √
@@ -472,10 +471,13 @@ machine-checked across all 24 orders in Lean 4, Theorem tetrahedral_all_24_trace
 9
 --- Page 10 ---
 Because the uniform set of all 24 orders is invariant under the tetrahedral rotation group
-A4, which acts irreducibly on R3, Schur’s lemma forces the averaged Bloch matrix of Ty on
-span{X,Y,Z} to be scalar, λ(y)I3. For any V ∈SU(2) with real trace t = Tr V, the correspond-
-ingSO(3) rotation has trace t2−1, so dividing by 3 yields the first equality in (28)(also verified en-
-trywise over all 24 orders in Lean 4, Theorem tetrahedral_bloch_isotropy_and_eigenvalue).
+A4 ⊂ SO(3), the averaged 3 × 3 Bloch matrix of Ty on span{X,Y,Z} commutes with the
+three π-rotations diag(1,−1,−1), diag(−1, 1,−1), diag(−1,−1, 1) ∈ A4—forcing all six off-
+diagonal entries to vanish—and commutes with the cyclic coordinate permutation (X,Y,Z) ↦→
+(Y,Z,X) ∈A4—forcing all three diagonal entries to be equal, i.e., λ(y)I3. For any V ∈SU(2)
+with real trace t = Tr V, the corresponding SO(3) rotation has trace t2 − 1, so dividing by 3
+yields the first equality in (28) (also verified entrywise over all 24 orders in Lean 4, Theorem
+tetrahedral_bloch_isotropy_and_eigenvalue).
 Substituting c2 = 1 − 3z (z = s2) into 2(c2 −s2)p(c,s) reveals the exact identity
 Tr Vσ,y = 2(c2 −s2)p(c,s) ≡ 2 −A(z) (mod c2 + 3s2 − 1), (35)
 whence λ =
@@ -528,11 +530,11 @@ mn =
 s∑
 a=1
 wavn a. (38)
+10
+--- Page 11 ---
 For each integer depth N ≥ 0 and proposed upper edge θ ∈ R, form the (N + 1) × (N + 1)
 Hankel, shifted Hankel, and upper Hausdorff localizer matrices [8, 9, 10]:
 HN := (mi+j)N i,j=0, SN := (mi+j+1)N i,j=0, Uθ N := θHN −SN. (39)
-10
---- Page 11 ---
 Theorem 6.1 (Exact visible-edge certificate). Let T = T∗ on H (dim H = D) and W ⪰ 0
 (W ̸= 0) have s≥ 1 distinct W-visible eigenvalues. For any θ≥ 0, the visible support {v1,...,vs}
 lies in [0,θ] if and only if
@@ -578,16 +580,18 @@ This is (36) for T := x0(K + x0I)−1 ≻ 0 and W := (K + x0I)−1 ≻ 0 (strict
 so every eigenspace of K is visible). If K has r distinct eigenvalues, then for every c>−x0 (in
 particular every c≥ 0, ensuring θ> 0) Theorem 6.1 yields
 K ⪰cI ⇐⇒ Uθ r−1 ⪰ 0, θ = x0 c + x0 > 0. (44)
-When a known kernel of dimension z (such as CI for K = −Q on Md(C)) must be projected out,
-subtracting z/x0 from every bn isolates the moments of K|ker(K)⊥, and the complete certificate
-depth becomes r+ − 1, where r+ is the number of distinct nonzero eigenvalues of K. Whenever
 11
 --- Page 12 ---
-K, x0, and c are rational, every moment bn and localizer Uθ N is exact rational: exact LDL⊤
-certifies positivity, while a single rational vector q with q⊤Uθ Nq < 0 refutes K ⪰cI. Note that
-when the full matrix K is directly available in memory, direct exact LDL⊤ of K−cI is simpler;
-the value of (44) is that it operates solely from scalar trace/correlator moments bn without
-requiring access to the matrix entries of K.
+When the full kernel ker(K) has known dimension z = dim ker(K) (such as CI for an irreducible
+frame K = −Q on Md(C)), subtracting z/x0 from every bn removes the entire zero eigenspace
+and isolates the moments of K|ker(K)⊥, reducing the complete certificate depth to r+ − 1, where
+r+ is the number of distinct nonzero eigenvalues of K. (If only a proper z-dimensional subspace
+of ker(K) is subtracted, an unprojected zero eigenvalue remains and increases the distinct
+eigenvalue count by 1.) Whenever K, x0, and c are rational, every moment bn and localizer
+Uθ N is exact rational: exact LDL⊤ certifies positivity, while a single rational vector q with
+q⊤Uθ Nq < 0 refutes K ⪰cI. Note that when the full matrix K is directly available in memory,
+direct exact LDL⊤ of K−cI is simpler; the value of (44) is that it operates solely from scalar
+trace/correlator moments bn without requiring access to the matrix entries of K.
 7 An exact rational four-kick certificate
 Consider the balanced, non-regular four-kick qubit configuration hj = vj ·σ with
 v1 = (1, 0, 0), v2 = (0, 1, 0), v3 = (0, 0, 1), v4 = (−1,−1,−1). (45)
@@ -633,26 +637,26 @@ q =
 satisfies q⊤U 1/3 1 q = − 1 64 < 0. (49)
 No floating-point eigensolver or tolerance enters either certificate; the vanishing determinant
 in (48) reflects the sharpness of the true spectral edge 10/3.
+12
+--- Page 13 ---
 8 Finite-sample Gaussian sketches and integer-step reduction
 Exact moments are available in symbolic models, whereas empirically estimated correlators are
 statistically correlated across time lags. We now record an explicit finite-sample observation
-12
---- Page 13 ---
 model—adapted from [23, 24]—showing what survives sampling noise with exact non-asymptotic
 type-I control, together with a purely integer-step reduction.
 Let T = T⊤⪰ 0 be a real symmetric positive semidefinite operator on a finite-dimensional
 real Hilbert space HR (such as the real symmetric matrix representation of a positive Hermitian
-transfer operator on A), so Tk/2 is well-defined and symmetric for every integer k≥ 0. Fix c≥ 1
-real probe vectors ψ1,...,ψc ∈HR, and for a fixed localizer depth N ≥ 0 set uk,a := Tk/2ψa
-(k = 0,..., 2N + 1; a = 1,...,c). Draw n independent standard Gaussian ambient vectors
-g1,...,gn ∼N (0,IHR ), observe the d-dimensional sketch vectors (d := (2N + 2)c)
+transfer operator on A), so Tk/2 is well-defined and symmetric for every integer k≥ 0. Fix p≥ 1
+real probe vectors ψ1,...,ψp ∈HR, and for a fixed localizer depth N ≥ 0 set uk,a := Tk/2ψa
+(k = 0,..., 2N + 1; a = 1,...,p). Draw n independent standard Gaussian ambient vectors
+g1,...,gn ∼N (0,IHR ), observe the d-dimensional sketch vectors (d := (2N + 2)p)
 zr,k,a := ⟨gr,uk,a⟩, zr i.i.d.∼ N (0,K), r = 1,...,n, (50)
-and form the sample covariance Sn := n−1 ∑n r=1 zrz⊤ r ∈ Rd×d. Partition any Q ∈ Rd×d into
-(2N + 2) × (2N + 2) blocks Qk,ℓ ∈ Rc×c. For the true covariance K, the diagonal blocks are
-precisely the c×c matrix moments
+and form the sample covariance ˆΣn := n−1 ∑n r=1 zrz⊤ r ∈ Rd×d. Partition any Q ∈ Rd×d into
+(2N + 2) × (2N + 2) blocks Qk,ℓ ∈ Rp×p. For the true covariance K, the diagonal blocks are
+precisely the p×p matrix moments
 Bk(K)a,b := Kk,k[a,b] = ⟨uk,a,uk,b⟩ = ⟨ψa,Tkψb⟩, k = 0,..., 2N + 1.
 For any symmetric Q∈ Rd×d with extracted diagonal blocks Bk(Q) := Qk,k, define the (N +
-1)c×(N +1)c matrix-valued block Hankel, shifted Hankel, and upper Hausdorff localizer matrices
+1)p×(N +1)p matrix-valued block Hankel, shifted Hankel, and upper Hausdorff localizer matrices
 HN(Q) :=
 (
 Bi+j(Q)
@@ -663,7 +667,7 @@ Bi+j+1(Q)
 )N
 i,j=0, Uθ N(Q) := θHN(Q) − SN(Q).
 (51)
-For any block test vector q = (q0,...,qN) ∈ (Rc)N+1, setting Ψqi := ∑c a=1(qi)aψa ∈HR, the
+For any block test vector q = (q0,...,qN) ∈ (Rp)N+1, setting Ψqi := ∑p a=1(qi)aψa ∈HR, the
 true covariance obeys
 q⊤Uθ N(K) q =
 ⟨ N∑
@@ -674,7 +678,7 @@ j=0
 TjΨqj
 ⟩
 ≥ 0 whenever 0 ⪯T ⪯θI. (52)
-Theorem 8.1 (Wishart–Loewner confidence band). Let d = (2N + 2)c, 0 <α< 1, and assume
+Theorem 8.1 (Wishart–Loewner confidence band). Let d = (2N + 2)p, 0 <α< 1, and assume
 η :=
 √
 d +
@@ -684,9 +688,7 @@ Then, including singular K (which occurs automatically whenever dim HR < d or th
 span has dimension <d),
 P
 {
-aSn ⪯K ⪯bSn
-}
-≥ 1 −α. (54)
+aˆΣn ⪯K ⪯bˆΣn } ≥ 1 −α. (54)
 Proof. Write the n×d data matrix as Z = GK1/2 with i.i.d. N (0, 1) entries in G ∈ Rn×d
 (note that η < 1 implies n > d). Combining the upper and lower one-sided Davidson–Szarek
 / Gordon Gaussian extreme-singular-value inequalities [13, 14] via a union bound shows that,
@@ -695,17 +697,17 @@ with probability at least 1 − 2e−t2/2,
 Choosing t =
 √
 2 log(2/α), squaring, dividing by n, and applying congruence by K1/2 yields
-(1 −η)2K ⪯ Sn ⪯ (1 + η)2K on an event of probability at least 1 −α. Multiplying by the
+(1 −η)2K ⪯ ˆΣn ⪯ (1 + η)2K on an event of probability at least 1 −α. Multiplying by the
 positive scalars a,b gives (54). Invertibility of K is never used.
 To test the null hypothesis H0 : 0 ⪯T ⪯θI, check feasibility of the semidefinite program
-∃Q = Q⊤∈ Rd×d such that aSn ⪯Q⪯bSn and Uθ N(Q) ⪰ 0, (55)
+∃Q = Q⊤∈ Rd×d such that aˆΣn ⪯Q⪯bˆΣn and Uθ N(Q) ⪰ 0, (55)
 and reject H0 if and only if (55) is infeasible.
 13
 --- Page 14 ---
 Corollary 8.2 (Adaptive post-data level control). Under the independent, known-zero-mean
 Gaussian sketch model (50), rejecting H0 when (55) is infeasible has type-I error at most α.
 The guarantee remains valid if a separating witness q (certifying q⊤Uθ N(Q)q < 0 for every
-Q∈ [aSn,bSn]) is optimized adaptively after observing the sample Sn.
+Q∈ [aˆΣn,bˆΣn]) is optimized adaptively after observing the sample ˆΣn.
 Proof. Under H0, (52) gives Uθ N(K) ⪰ 0. On the simultaneous event (54), Q = K is feasible
 for (55), making rejection impossible regardless of any post-data witness search. Rejection can
 therefore occur only on the complement of (54), which has probability at most α.
@@ -727,7 +729,7 @@ verification
 Every finite algebraic, combinatorial, tetrahedral polynomial, and rational Hausdorff layer
 of this manuscript is independently verified across three complementary artifacts archived at
 https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2 (MIT
-license, release tag v1.0.2, automated GitHub Actions CI); the continuous-variable functional-
+license, release tag v1.0.3, automated GitHub Actions CI); the continuous-variable functional-
 calculus, Magnus/Taylor remainder, and Gaussian-concentration steps are proved analytically in
 Sections 3, 4, and 8:
 1. Standalone zero-Mathlib Lean 4.36.0 formalization (34 exported theorems across
@@ -892,7 +894,7 @@ control under Gaussian sketches.
 Reproducibility. All Lean 4 proofs, AST-audited zero-float SymPy verifiers, numerical
 benchmarks, figure-generation scripts, frozen JSON certificates, and continuous-integration
 workflows are publicly archived under the MIT license at https://github.com/lluiseriksson/
-reflection-positivity-forgotten-order-v2 (tag v1.0.2). One-command reproduction
+reflection-positivity-forgotten-order-v2 (tag v1.0.3). One-command reproduction
 compiles all three Lean 4.36.0 modules with -DwarningAsError=true, runs AuditAxioms.lean,
 regenerates all JSON certificates and Figure 1, and executes pytest -W error.
 AI assistance disclosure. Directed by Lluis Eriksson, who verified every mathematical
@@ -966,17 +968,16 @@ ARR-2026-77QM18J2KG9679B7/.
 Joint Gaussian grams, strict half-time separation, and sharp tangent-cone power.
 AIRR Record ARR-2026-7X5XX0CBE19MXVSZ, 2026. https://airr.science/papers/
 ARR-2026-7X5XX0CBE19MXVSZ/.
-[25] T. Kato. Perturbation Theory for Linear Operators. Springer, Berlin, 2nd edition, 1995.
-[26] R. Bhatia. Matrix Analysis, volume 169 of Graduate Texts in Mathematics. Springer, New
+[25] R. Bhatia. Matrix Analysis, volume 169 of Graduate Texts in Mathematics. Springer, New
 York, 1997.
-[27] G. Lindblad. On the generators of quantum dynamical semigroups. Commun. Math. Phys.,
+[26] G. Lindblad. On the generators of quantum dynamical semigroups. Commun. Math. Phys.,
 48:119–130, 1976.
-[28] V. Gorini, A. Kossakowski, and E. C. G. Sudarshan. Completely positive dynamical
+[27] V. Gorini, A. Kossakowski, and E. C. G. Sudarshan. Completely positive dynamical
 semigroups of N-level systems. J. Math. Phys., 17:821–825, 1976.
+[28] S. Blanes, F. Casas, J. A. Oteo, and J. Ros. The Magnus expansion and some of its
+applications. Phys. Rep., 470:151–238, 2009.
 18
 --- Page 19 ---
-[29] S. Blanes, F. Casas, J. A. Oteo, and J. Ros. The Magnus expansion and some of its
-applications. Phys. Rep., 470:151–238, 2009.
-[30] M. B. Hastings and T. Koma. Spectral gap and exponential decay of correlations. Commun.
+[29] M. B. Hastings and T. Koma. Spectral gap and exponential decay of correlations. Commun.
 Math. Phys., 265:781–804, 2006.
 19

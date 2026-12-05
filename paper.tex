@@ -43,7 +43,7 @@
 
 \date{5 December 2026\\[0.25em]
 \small AIRR Record \href{https://airr.science/papers/ARR-2026-3SDH8JSK73925RXK/}{\texttt{ARR-2026-3SDH8JSK73925RXK}} (Version 2)\\
-\small Code \& Lean 4 Archive: \href{https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2}{\texttt{github.com/lluiseriksson/reflection-positivity-forgotten-order-v2}} (\texttt{v1.0.2})}
+\small Code \& Lean 4 Archive: \href{https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2}{\texttt{github.com/lluiseriksson/reflection-positivity-forgotten-order-v2}} (\texttt{v1.0.3})}
 
 \begin{document}
 \maketitle
@@ -53,13 +53,13 @@ A centrally balanced sequence of short Hamiltonian kicks has no first-order drif
 \[
   \cos(4|y|S)\,I \le T_y \le I, \qquad |y|S < \frac{\pi}{8}.
 \]
-Consequently both site- and link-reflection forms are positive semidefinite, and for every nonzero pulse $0 < |y|S < \pi/8$ the operator $H_y = -(4y^4)^{-1}\log T_y \ge 0$ is a well-defined finite-dimensional Osterwalder--Schrader Hamiltonian. The physical transfer admits the quantitative fourth-order expansion
+Consequently both site- and link-reflection forms are positive semidefinite, and for every nonzero pulse $0 < |y|S < \pi/8$ the operator $H_y = -(4y^4)^{-1}\log T_y \ge 0$ is a well-defined finite-dimensional Osterwalder--Schrader Hamiltonian (in the operatorial transfer sense, without claiming an infinite-volume field theory). The physical transfer admits the quantitative fourth-order expansion
 \[
   T_y = I + 4y^4 Q_\mu + R_y, \qquad \|R_y\|_{2\to 2},\,\|R_y\|_{\diamond} \le \frac{(4S)^6}{720}\,|y|^6,
 \]
-where $Q_\mu = -\tfrac{1}{2}\sum_\sigma \mu(\sigma)\ad_{H_\sigma}^2$, specializing under the uniform permutation law via an exact central-balance cross-term reduction to $Q = -\tfrac{1}{24}\sum_{j<k}\ad_{C_{jk}}^2$. Under irreducibility of $\{H_\sigma : \mu(\sigma)>0\}$, the transfer mass $m_y$ converges at order $O(y^2)$ to the curvature-frame gap $\gamma_\mu = \lambda_{\min}((-Q_\mu)|_{\mathcal{A}_0})$ with an explicit nonperturbative error bound.
+where $Q_\mu = -\tfrac{1}{2}\sum_\sigma \mu(\sigma)\ad_{H_\sigma}^2$, specializing under the uniform permutation law via an exact central-balance cross-term reduction to $Q = -\tfrac{1}{24}\sum_{j<k}\ad_{C_{jk}}^2$. Under irreducibility of $\{H_\sigma : \mu(\sigma)>0\}$, the transfer mass $m_y$ converges at order $O(y^2)$ to the curvature-frame gap $\gamma_\mu = \lambda_{\min}((-Q_\mu)|_{\mathcal{A}_0})$ with an explicit finite-pulse error bound (effective whenever $\varepsilon_y < \gamma_\mu$).
 
-For the regular tetrahedral four-kick qubit loop we solve the finite-pulse transfer completely for all $y \in \mathbb{R}$. A conceptual $A_4$-rotation and trace-preserving anti-automorphism symmetry proves that all $24$ orders share the common trace $\Tr V_{\sigma,y} = 2(c^2 - s^2)p(c,s) = 2 - A(s^2)$ modulo $c^2 + 3s^2 = 1$, where $A(z) = 512z^4 - 256z^3 + 64z^2$. The averaged channel is strictly depolarizing with nontrivial eigenvalue
+For the regular tetrahedral four-kick qubit loop we solve the finite-pulse transfer completely for all $y \in \mathbb{R}$. A conceptual $A_4$-rotation and trace-preserving anti-automorphism symmetry proves that all $24$ orders share the common trace $\Tr V_{\sigma,y} = 2(c^2 - s^2)p(c,s) = 2 - A(s^2)$ modulo $c^2 + 3s^2 = 1$, where $A(z) = 512z^4 - 256z^3 + 64z^2$. The averaged channel is exactly depolarizing on the Bloch sector for every $y$, with scalar eigenvalue $\lambda(y)$ (strictly positive on $[0, y_0)$, zero at $y_0$, and negative on $(y_0, y_1)$) given by
 \[
   \lambda(y) = \frac{4(c^2 - s^2)^2 p(c,s)^2 - 1}{3} = \frac{(A(s^2)-3)(A(s^2)-1)}{3},
 \]
@@ -110,7 +110,7 @@ Gaussian Wishart bands~\cite{DS01,RV10,Eriksson2026FiniteGap,Eriksson2026Matrici
 \section{Retained kicks and physical echoes}
 \label{sec:setup}
 
-Let $\mathcal{A} = \bigoplus_{a=1}^q M_{d_a}(\mathbb{C})$ be a finite-dimensional $C^*$-algebra equipped with the faithful tracial Hilbert--Schmidt inner product $\langle X, Y \rangle = \Tr(X^* Y)$ and induced norm $\|X\|_2 = \sqrt{\Tr(X^* X)}$. A pinching $\mathcal{E}$ onto $\mathcal{A}$ inside a larger ambient matrix algebra may be inserted after every physical kick. Because we consider \emph{retained} Hermitian generators $h_1, \dots, h_m \in \mathcal{A}$ ($h_j = h_j^*$), the restriction of $\mathcal{E} \circ \Ad_{e^{-iy h_j}} \circ \mathcal{E}$ to $\mathcal{A}$ is simply unitary conjugation $\Ad_{e^{-iy h_j}}$; no inverse of a dissipative pinching is ever invoked.
+Let $\mathcal{A} = \bigoplus_{a=1}^q M_{d_a}(\mathbb{C})$ be a finite-dimensional $C^*$-algebra equipped with the spectral (operator) norm $\|X\|_\infty := \sup_{\|v\|=1}\|Xv\|$ and the faithful tracial Hilbert--Schmidt inner product $\langle X, Y \rangle = \Tr(X^* Y)$ with induced norm $\|X\|_2 = \sqrt{\Tr(X^* X)}$. A pinching $\mathcal{E}$ onto $\mathcal{A}$ inside a larger ambient matrix algebra may be inserted after every physical kick. Because we consider \emph{retained} Hermitian generators $h_1, \dots, h_m \in \mathcal{A}$ ($h_j = h_j^*$), the restriction of $\mathcal{E} \circ \Ad_{e^{-iy h_j}} \circ \mathcal{E}$ to $\mathcal{A}$ is simply unitary conjugation $\Ad_{e^{-iy h_j}}$; no inverse of a dissipative pinching is ever invoked.
 
 We assume \emph{central balance}:
 \begin{equation}
@@ -173,15 +173,13 @@ By~\eqref{eq:V-reversal}, $R_{\sigma^R, y} = \Ad_{V_{\sigma,y}^*} = R_{\sigma,y}
 \]
 which is manifestly self-adjoint.
 
-For each order $\sigma$, write $V_{\sigma,y} = e^{-i A_{2m}} \cdots e^{-i A_1}$ as the product of $2m$ unitary exponentials in $\mathcal{A}$ with Hermitian generators $A_\ell = \pm y r_{j_\ell} \in \mathcal{A}$ satisfying $\sum_{\ell=1}^{2m} \|A_\ell\|_\infty = 2|y|S$. Construct the continuous, piecewise real-analytic unitary path $W(t) \in \mathcal{U}(\mathcal{A})$ ($t \in [0, 2m]$) starting at $W(0) = I$ and setting $W(\ell - 1 + s) := e^{-i s A_\ell} W(\ell - 1)$ on each subinterval $s \in [0, 1]$ ($\ell = 1, \dots, 2m$), so $W(2m) = V_{\sigma,y}$. On each simple block $M_{d_a}(\mathbb{C})$ and each subinterval $s \in [0, 1]$, $s \mapsto W^{(a)}(\ell - 1 + s)$ is a real-analytic one-parameter family of unitary matrices; by Rellich's analytic perturbation theorem for normal/unitary families~\cite[Ch.~II, \S6.1]{Kato95} (see also~\cite[Ch.~VI]{Bhatia97} for unitary eigenangle-spread bounds), there exist real-analytic eigenangle branches $\theta_p(s) \in \mathbb{R}$ and orthonormal eigenvectors $u_p(s)$ satisfying $W(t) u_p(t) = e^{-i\theta_p(t)} u_p(t)$. Differentiating on the $\ell$-th subinterval gives
+For each order $\sigma$, write $V_{\sigma,y} = e^{-i A_{2m}} \cdots e^{-i A_1}$ as the product of $2m$ unitary exponentials in $\mathcal{A}$ with Hermitian generators $A_\ell = \pm y r_{j_\ell} \in \mathcal{A}$ satisfying $\beta_{2m} := \sum_{\ell=1}^{2m} \|A_\ell\|_\infty = 2|y|S < \pi/4 < \pi/2$. We prove by induction on $\ell \in \{1,\dots,2m\}$ that every eigenvalue $e^{-i\kappa}$ ($\kappa \in (-\pi,\pi]$) of the partial product $W_\ell := e^{-i A_\ell} \cdots e^{-i A_1}$ satisfies $|\kappa| \le \beta_\ell := \sum_{r=1}^\ell \|A_r\|_\infty$ (a self-contained numerical-range proof of the standard spectral-arc bound for products of unitaries; cf.~\cite[Ch.~VI]{Bhatia97}). For $\ell = 1$, every eigenvalue of $e^{-i A_1}$ has phase in $[-\|A_1\|_\infty, \|A_1\|_\infty]$. For the induction step $\ell \ge 2$, put $U := e^{-i A_\ell}$ and $V := W_{\ell-1}$, and let $UV u = e^{-i\kappa} u$ with $\|u\| = 1$ and $\kappa \in (-\pi, \pi]$. Then $e^{i\kappa} U u = V^* u$, so taking the inner product with $u$ gives
 \[
-  (-i A_\ell W) u_p + W u_p' = -i\theta_p' e^{-i\theta_p} u_p + e^{-i\theta_p} u_p'.
+  e^{i\kappa}\,\langle u, U u \rangle = \langle u, V^* u \rangle.
 \]
-Taking the inner product with $W u_p = e^{-i\theta_p} u_p$ and using unitarity $\langle W u_p, W u_p' \rangle = \langle u_p, u_p' \rangle$ cancels the eigenvector-derivative terms identically, yielding
-\[
-  \theta_p'(t) = \langle W(t) u_p(t),\, A_\ell\, W(t) u_p(t) \rangle \quad \Longrightarrow \quad |\theta_p'(t)| \le \|A_\ell\|_\infty.
-\]
-Inductively across the junctions $t = \ell$, matching the multiset of eigenvalues continuously (even when degenerate eigenvectors rotate within an eigenspace at a junction) keeps every lifted eigenangle inside $[-\sum_{r=1}^\ell \|A_r\|_\infty,\, \sum_{r=1}^\ell \|A_r\|_\infty] \subset (-\pi/4, \pi/4)$, eliminating any $2\pi$ branch ambiguity. At $t = 2m$, every eigenvalue $e^{-i\kappa_p}$ of $V_{\sigma,y}$ therefore satisfies $|\kappa_p| \le 2|y|S < \pi/4 < \pi$, so $V_{\sigma,y} = e^{-i K_{\sigma,y}}$ for a Hermitian $K_{\sigma,y} \in \mathcal{A}$ with spectral oscillation $|\kappa_p - \kappa_q| \le 4|y|S < \pi/2$. Choosing an orthonormal eigenbasis $\{|p\rangle\}$ of $K_{\sigma,y}$ adapted to the block decomposition $\mathcal{A} = \bigoplus_{a=1}^q M_{d_a}(\mathbb{C})$, the intra-block matrix units $|p\rangle\langle q|$ form an orthonormal eigenbasis of $\tfrac{1}{2}(\Ad_{V_{\sigma,y}} + \Ad_{V_{\sigma,y}}^*)$ on $L^2(\mathcal{A}, \Tr)$ with eigenvalues $\cos(\kappa_p - \kappa_q) \in [\cos(4|y|S), 1]$. Convex averaging over $\mu$ yields~\eqref{eq:cos-bound}.
+Because $U$ is unitary with eigenphases in $[-\|A_\ell\|_\infty, \|A_\ell\|_\infty] \subset (-\pi/4, \pi/4)$, its numerical range lies in the convex hull of the corresponding open right-half-plane arc, so $\mathrm{Re}\langle u, U u\rangle \ge \cos(\|A_\ell\|_\infty) > 0$, $\langle u, U u\rangle \ne 0$, and $|\arg\langle u, U u\rangle| \le \|A_\ell\|_\infty$. By the induction hypothesis, $V^*$ is unitary with eigenphases in $[-\beta_{\ell-1}, \beta_{\ell-1}] \subset (-\pi/4, \pi/4)$, so $\langle u, V^* u\rangle \ne 0$ and $|\arg\langle u, V^* u\rangle| \le \beta_{\ell-1}$. Taking principal arguments in $e^{i\kappa} = \langle u, V^* u\rangle / \langle u, U u\rangle$ immediately yields $|\kappa| \le \|A_\ell\|_\infty + \beta_{\ell-1} = \beta_\ell < \pi/4$ without any $2\pi$ ambiguity.
+
+At $\ell = 2m$, every eigenvalue $e^{-i\kappa_p}$ of $V_{\sigma,y}$ satisfies $|\kappa_p| \le 2|y|S < \pi/4 < \pi$, so $V_{\sigma,y} = e^{-i K_{\sigma,y}}$ for a Hermitian $K_{\sigma,y} \in \mathcal{A}$ with spectral oscillation $|\kappa_p - \kappa_q| \le 4|y|S < \pi/2$. Choosing an orthonormal eigenbasis $\{|p\rangle\}$ of $K_{\sigma,y}$ adapted to the block decomposition $\mathcal{A} = \bigoplus_{a=1}^q M_{d_a}(\mathbb{C})$, the intra-block matrix units $|p\rangle\langle q|$ form an orthonormal eigenbasis of $\tfrac{1}{2}(\Ad_{V_{\sigma,y}} + \Ad_{V_{\sigma,y}}^*)$ on $L^2(\mathcal{A}, \Tr)$ with eigenvalues $\cos(\kappa_p - \kappa_q) \in [\cos(4|y|S), 1]$. Convex averaging over $\mu$ yields~\eqref{eq:cos-bound}.
 \end{proof}
 
 Notice that $T_y = T_y^*$ is tracial detailed balance with respect to the tracial GNS inner product; it should not be confused with KMS detailed balance at a nontrivial Gibbs state~\cite{Alicki76,KFGV77}.
@@ -412,7 +410,7 @@ Thus all $24$ orders have the exact same trace as the single identity word $\sig
 \end{equation}
 Iterating~\eqref{eq:pauli-update} through $U_{(1,2,3,4),-y}$ (sign $-$) and then $U_{(1,2,3,4),y}$ (sign $+$) yields scalar component $a(c,s) = (c^2 - s^2)p(c,s)$ and therefore $\Tr V_{\sigma,y} = 2(c^2 - s^2)p(c,s)$ for all $24$ orders (independently machine-checked across all $24$ orders in Lean~4, Theorem \texttt{tetrahedral\_all\_24\_traces\_equal}).
 
-Because the uniform set of all $24$ orders is invariant under the tetrahedral rotation group $A_4$, which acts irreducibly on $\mathbb{R}^3$, Schur's lemma forces the averaged Bloch matrix of $T_y$ on $\mathrm{span}\{X,Y,Z\}$ to be scalar, $\lambda(y) I_3$. For any $V \in SU(2)$ with real trace $t = \Tr V$, the corresponding $SO(3)$ rotation has trace $t^2 - 1$, so dividing by $3$ yields the first equality in~\eqref{eq:lambda-exact} (also verified entrywise over all $24$ orders in Lean~4, Theorem \texttt{tetrahedral\_bloch\_isotropy\_and\_eigenvalue}).
+Because the uniform set of all $24$ orders is invariant under the tetrahedral rotation group $A_4 \subset SO(3)$, the averaged $3\times 3$ Bloch matrix of $T_y$ on $\mathrm{span}\{X,Y,Z\}$ commutes with the three $\pi$-rotations $\mathrm{diag}(1,-1,-1)$, $\mathrm{diag}(-1,1,-1)$, $\mathrm{diag}(-1,-1,1) \in A_4$---forcing all six off-diagonal entries to vanish---and commutes with the cyclic coordinate permutation $(X,Y,Z) \mapsto (Y,Z,X) \in A_4$---forcing all three diagonal entries to be equal, i.e., $\lambda(y) I_3$. For any $V \in SU(2)$ with real trace $t = \Tr V$, the corresponding $SO(3)$ rotation has trace $t^2 - 1$, so dividing by $3$ yields the first equality in~\eqref{eq:lambda-exact} (also verified entrywise over all $24$ orders in Lean~4, Theorem \texttt{tetrahedral\_bloch\_isotropy\_and\_eigenvalue}).
 
 Substituting $c^2 = 1 - 3z$ ($z = s^2$) into $2(c^2 - s^2)p(c,s)$ reveals the exact identity
 \begin{equation}
@@ -486,7 +484,7 @@ This is~\eqref{eq:moments} for $T := x_0 (K + x_0 I)^{-1} \succ 0$ and $W := (K 
   K \succeq c I \quad \Longleftrightarrow \quad U_{r-1}^\theta \succeq 0, \qquad \theta = \frac{x_0}{c + x_0} > 0.
   \label{eq:resolvent-equiv}
 \end{equation}
-When a known kernel of dimension $z$ (such as $\mathbb{C}I$ for $K = -Q$ on $M_d(\mathbb{C})$) must be projected out, subtracting $z/x_0$ from every $b_n$ isolates the moments of $K|_{\ker(K)^\perp}$, and the complete certificate depth becomes $r_+ - 1$, where $r_+$ is the number of distinct nonzero eigenvalues of $K$. Whenever $K$, $x_0$, and $c$ are rational, every moment $b_n$ and localizer $U_N^\theta$ is exact rational: exact $LDL^\top$ certifies positivity, while a single rational vector $q$ with $q^\top U_N^\theta q < 0$ refutes $K \succeq cI$. Note that when the full matrix $K$ is directly available in memory, direct exact $LDL^\top$ of $K - cI$ is simpler; the value of~\eqref{eq:resolvent-equiv} is that it operates solely from scalar trace/correlator moments $b_n$ without requiring access to the matrix entries of $K$.
+When the full kernel $\ker(K)$ has known dimension $z = \dim\ker(K)$ (such as $\mathbb{C}I$ for an irreducible frame $K = -Q$ on $M_d(\mathbb{C})$), subtracting $z/x_0$ from every $b_n$ removes the entire zero eigenspace and isolates the moments of $K|_{\ker(K)^\perp}$, reducing the complete certificate depth to $r_+ - 1$, where $r_+$ is the number of distinct nonzero eigenvalues of $K$. (If only a proper $z$-dimensional subspace of $\ker(K)$ is subtracted, an unprojected zero eigenvalue remains and increases the distinct eigenvalue count by $1$.) Whenever $K$, $x_0$, and $c$ are rational, every moment $b_n$ and localizer $U_N^\theta$ is exact rational: exact $LDL^\top$ certifies positivity, while a single rational vector $q$ with $q^\top U_N^\theta q < 0$ refutes $K \succeq cI$. Note that when the full matrix $K$ is directly available in memory, direct exact $LDL^\top$ of $K - cI$ is simpler; the value of~\eqref{eq:resolvent-equiv} is that it operates solely from scalar trace/correlator moments $b_n$ without requiring access to the matrix entries of $K$.
 
 \section{An exact rational four-kick certificate}
 \label{sec:rational}
@@ -536,23 +534,23 @@ No floating-point eigensolver or tolerance enters either certificate; the vanish
 
 Exact moments are available in symbolic models, whereas empirically estimated correlators are statistically correlated across time lags. We now record an explicit finite-sample observation model---adapted from~\cite{Eriksson2026FiniteGap,Eriksson2026MatricialHausdorff}---showing what survives sampling noise with exact non-asymptotic type-I control, together with a purely integer-step reduction.
 
-Let $T = T^\top \succeq 0$ be a real symmetric positive semidefinite operator on a finite-dimensional real Hilbert space $\mathcal{H}_{\mathbb{R}}$ (such as the real symmetric matrix representation of a positive Hermitian transfer operator on $\mathcal{A}$), so $T^{k/2}$ is well-defined and symmetric for every integer $k \ge 0$. Fix $c \ge 1$ real probe vectors $\psi_1, \dots, \psi_c \in \mathcal{H}_{\mathbb{R}}$, and for a fixed localizer depth $N \ge 0$ set $u_{k,a} := T^{k/2}\psi_a$ ($k = 0,\dots,2N+1$; $a = 1,\dots,c$). Draw $n$ independent standard Gaussian ambient vectors $g_1, \dots, g_n \sim \mathcal{N}(0, I_{\mathcal{H}_{\mathbb{R}}})$, observe the $d$-dimensional sketch vectors ($d := (2N+2)c$)
+Let $T = T^\top \succeq 0$ be a real symmetric positive semidefinite operator on a finite-dimensional real Hilbert space $\mathcal{H}_{\mathbb{R}}$ (such as the real symmetric matrix representation of a positive Hermitian transfer operator on $\mathcal{A}$), so $T^{k/2}$ is well-defined and symmetric for every integer $k \ge 0$. Fix $p \ge 1$ real probe vectors $\psi_1, \dots, \psi_p \in \mathcal{H}_{\mathbb{R}}$, and for a fixed localizer depth $N \ge 0$ set $u_{k,a} := T^{k/2}\psi_a$ ($k = 0,\dots,2N+1$; $a = 1,\dots,p$). Draw $n$ independent standard Gaussian ambient vectors $g_1, \dots, g_n \sim \mathcal{N}(0, I_{\mathcal{H}_{\mathbb{R}}})$, observe the $d$-dimensional sketch vectors ($d := (2N+2)p$)
 \begin{equation}
   z_{r,k,a} := \langle g_r, u_{k,a} \rangle, \qquad z_r \stackrel{\mathrm{i.i.d.}}{\sim} \mathcal{N}(0, K), \qquad r = 1, \dots, n,
   \label{eq:gauss-sketch}
 \end{equation}
-and form the sample covariance $S_n := n^{-1}\sum_{r=1}^n z_r z_r^\top \in \mathbb{R}^{d\times d}$. Partition any $Q \in \mathbb{R}^{d\times d}$ into $(2N+2) \times (2N+2)$ blocks $Q_{k,\ell} \in \mathbb{R}^{c\times c}$. For the true covariance $K$, the diagonal blocks are precisely the $c\times c$ matrix moments
+and form the sample covariance $\widehat{\Sigma}_n := n^{-1}\sum_{r=1}^n z_r z_r^\top \in \mathbb{R}^{d\times d}$. Partition any $Q \in \mathbb{R}^{d\times d}$ into $(2N+2) \times (2N+2)$ blocks $Q_{k,\ell} \in \mathbb{R}^{p\times p}$. For the true covariance $K$, the diagonal blocks are precisely the $p\times p$ matrix moments
 \[
   B_k(K)_{a,b} := K_{k,k}[a,b] = \langle u_{k,a}, u_{k,b} \rangle = \langle \psi_a, T^k \psi_b \rangle, \qquad k = 0, \dots, 2N+1.
 \]
-For any symmetric $Q \in \mathbb{R}^{d\times d}$ with extracted diagonal blocks $B_k(Q) := Q_{k,k}$, define the $(N+1)c \times (N+1)c$ matrix-valued block Hankel, shifted Hankel, and upper Hausdorff localizer matrices
+For any symmetric $Q \in \mathbb{R}^{d\times d}$ with extracted diagonal blocks $B_k(Q) := Q_{k,k}$, define the $(N+1)p \times (N+1)p$ matrix-valued block Hankel, shifted Hankel, and upper Hausdorff localizer matrices
 \begin{equation}
   \mathbf{H}_N(Q) := \bigl(B_{i+j}(Q)\bigr)_{i,j=0}^N, \qquad
   \mathbf{S}_N(Q) := \bigl(B_{i+j+1}(Q)\bigr)_{i,j=0}^N, \qquad
   \mathbf{U}_N^\theta(Q) := \theta \mathbf{H}_N(Q) - \mathbf{S}_N(Q).
   \label{eq:block-localizer}
 \end{equation}
-For any block test vector $q = (q_0, \dots, q_N) \in (\mathbb{R}^c)^{N+1}$, setting $\Psi q_i := \sum_{a=1}^c (q_i)_a \psi_a \in \mathcal{H}_{\mathbb{R}}$, the true covariance obeys
+For any block test vector $q = (q_0, \dots, q_N) \in (\mathbb{R}^p)^{N+1}$, setting $\Psi q_i := \sum_{a=1}^p (q_i)_a \psi_a \in \mathcal{H}_{\mathbb{R}}$, the true covariance obeys
 \begin{equation}
   q^\top \mathbf{U}_N^\theta(K)\, q
   = \left\langle \sum_{i=0}^N T^i \Psi q_i,\; (\theta I - T)\sum_{j=0}^N T^j \Psi q_j \right\rangle \ge 0
@@ -562,7 +560,7 @@ For any block test vector $q = (q_0, \dots, q_N) \in (\mathbb{R}^c)^{N+1}$, sett
 
 \begin{theorem}[Wishart--Loewner confidence band]
 \label{thm:wishart}
-Let $d = (2N+2)c$, $0 < \alpha < 1$, and assume
+Let $d = (2N+2)p$, $0 < \alpha < 1$, and assume
 \begin{equation}
   \eta := \frac{\sqrt{d} + \sqrt{2\log(2/\alpha)}}{\sqrt{n}} < 1, \qquad
   a := (1 + \eta)^{-2}, \qquad b := (1 - \eta)^{-2}.
@@ -570,7 +568,7 @@ Let $d = (2N+2)c$, $0 < \alpha < 1$, and assume
 \end{equation}
 Then, including singular $K$ (which occurs automatically whenever $\dim \mathcal{H}_{\mathbb{R}} < d$ or the Krylov span has dimension $< d$),
 \begin{equation}
-  \mathbb{P}\bigl\{a S_n \preceq K \preceq b S_n\bigr\} \ge 1 - \alpha.
+  \mathbb{P}\bigl\{a \widehat{\Sigma}_n \preceq K \preceq b \widehat{\Sigma}_n\bigr\} \ge 1 - \alpha.
   \label{eq:wl-band}
 \end{equation}
 \end{theorem}
@@ -580,20 +578,20 @@ Write the $n \times d$ data matrix as $Z = G K^{1/2}$ with i.i.d.\ $\mathcal{N}(
 \[
   \sqrt{n} - \sqrt{d} - t \le s_{\min}(G) \le s_{\max}(G) \le \sqrt{n} + \sqrt{d} + t.
 \]
-Choosing $t = \sqrt{2\log(2/\alpha)}$, squaring, dividing by $n$, and applying congruence by $K^{1/2}$ yields $(1-\eta)^2 K \preceq S_n \preceq (1+\eta)^2 K$ on an event of probability at least $1 - \alpha$. Multiplying by the positive scalars $a, b$ gives~\eqref{eq:wl-band}. Invertibility of $K$ is never used.
+Choosing $t = \sqrt{2\log(2/\alpha)}$, squaring, dividing by $n$, and applying congruence by $K^{1/2}$ yields $(1-\eta)^2 K \preceq \widehat{\Sigma}_n \preceq (1+\eta)^2 K$ on an event of probability at least $1 - \alpha$. Multiplying by the positive scalars $a, b$ gives~\eqref{eq:wl-band}. Invertibility of $K$ is never used.
 \end{proof}
 
 To test the null hypothesis $H_0 : 0 \preceq T \preceq \theta I$, check feasibility of the semidefinite program
 \begin{equation}
   \exists\, Q = Q^\top \in \mathbb{R}^{d\times d} \quad \text{such that} \quad
-  a S_n \preceq Q \preceq b S_n \quad \text{and} \quad \mathbf{U}_N^\theta(Q) \succeq 0,
+  a \widehat{\Sigma}_n \preceq Q \preceq b \widehat{\Sigma}_n \quad \text{and} \quad \mathbf{U}_N^\theta(Q) \succeq 0,
   \label{eq:sdp-test}
 \end{equation}
 and reject $H_0$ if and only if~\eqref{eq:sdp-test} is infeasible.
 
 \begin{corollary}[Adaptive post-data level control]
 \label{cor:adaptive}
-Under the independent, known-zero-mean Gaussian sketch model~\eqref{eq:gauss-sketch}, rejecting $H_0$ when~\eqref{eq:sdp-test} is infeasible has type-I error at most $\alpha$. The guarantee remains valid if a separating witness $q$ (certifying $q^\top \mathbf{U}_N^\theta(Q) q < 0$ for every $Q \in [a S_n, b S_n]$) is optimized adaptively after observing the sample $S_n$.
+Under the independent, known-zero-mean Gaussian sketch model~\eqref{eq:gauss-sketch}, rejecting $H_0$ when~\eqref{eq:sdp-test} is infeasible has type-I error at most $\alpha$. The guarantee remains valid if a separating witness $q$ (certifying $q^\top \mathbf{U}_N^\theta(Q) q < 0$ for every $Q \in [a \widehat{\Sigma}_n, b \widehat{\Sigma}_n]$) is optimized adaptively after observing the sample $\widehat{\Sigma}_n$.
 \end{corollary}
 
 \begin{proof}
@@ -612,7 +610,7 @@ Apply Theorem~\ref{thm:wishart} and Corollary~\ref{cor:adaptive} to the positive
 \section{Machine-checked Lean~4, zero-float SymPy, and numerical verification}
 \label{sec:verification}
 
-Every finite algebraic, combinatorial, tetrahedral polynomial, and rational Hausdorff layer of this manuscript is independently verified across three complementary artifacts archived at \url{https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2} (MIT license, release tag \texttt{v1.0.2}, automated GitHub Actions CI); the continuous-variable functional-calculus, Magnus/Taylor remainder, and Gaussian-concentration steps are proved analytically in Sections~\ref{sec:rp-window}, \ref{sec:curvature}, and~\ref{sec:gaussian}:
+Every finite algebraic, combinatorial, tetrahedral polynomial, and rational Hausdorff layer of this manuscript is independently verified across three complementary artifacts archived at \url{https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2} (MIT license, release tag \texttt{v1.0.3}, automated GitHub Actions CI); the continuous-variable functional-calculus, Magnus/Taylor remainder, and Gaussian-concentration steps are proved analytically in Sections~\ref{sec:rp-window}, \ref{sec:curvature}, and~\ref{sec:gaussian}:
 \begin{enumerate}[nosep]
   \item \textbf{Standalone zero-Mathlib Lean~4.36.0 formalization} ($34$ exported theorems across \texttt{\small ReflectionPositivityCore.lean}, \texttt{\small TetrahedralCertificate.lean}, and \texttt{\small HausdorffCertificates.lean}, compiled with \texttt{\small lean -DwarningAsError=true} and audited by \texttt{\small AuditAxioms.lean}): zero \texttt{sorry}, zero warnings, zero \texttt{native\_decide}, and zero custom axioms (strictly standard Lean core axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
   \item \textbf{AST-audited zero-float SymPy verifier} (\texttt{src/verify\_zero\_float.py}, audited by \texttt{tests/test\_certificates.py} under \texttt{pytest -W error}): strictly forbids floating-point literals, \texttt{float()}, \texttt{.evalf()}, \texttt{numpy}, \texttt{scipy}, and \texttt{math}. It independently verifies Proposition~\ref{prop:uniform-reduction}, all $24$ tetrahedral orders and anti-automorphism $\Phi$, factorization~\eqref{eq:lambda-exact}, series~\eqref{eq:lambda-series} and~\eqref{eq:my-tet}, the zero-float rational bracket~\eqref{eq:y0-root}, rational localizers~\eqref{eq:U1-true}--\eqref{eq:U1-false}, and the invisible-eigenspace and nonnormal counterexamples. Output \texttt{data/exact\_certificates.json} SHA-256:\\
@@ -677,7 +675,7 @@ Forgotten quantum order generates more than an asymptotic double-commutator diff
 For the regular tetrahedral four-kick loop, $A_4$ symmetry and an explicit trace-preserving anti-automorphism solve all $24$ orders in closed form, isolating the exact positivity threshold $y_0 \in (0.45569, 0.45570)$ and showing an eightfold margin over the universal window. The finite-depth Hausdorff layer turns spectral-edge claims into auditable exact rational certificates (certifying $10/3$ and refuting $4$ with exact witness value $-1/64$), while the Wishart--Loewner band---including its purely integer-step $T^2$ reduction---provides exact non-asymptotic type-I control under Gaussian sketches.
 
 \paragraph{Reproducibility.}
-All Lean~4 proofs, AST-audited zero-float SymPy verifiers, numerical benchmarks, figure-generation scripts, frozen JSON certificates, and continuous-integration workflows are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2} (tag \texttt{v1.0.2}). One-command reproduction compiles all three Lean~4.36.0 modules with \texttt{-DwarningAsError=true}, runs \texttt{AuditAxioms.lean}, regenerates all JSON certificates and Figure~\ref{fig:audit}, and executes \texttt{pytest -W error}.
+All Lean~4 proofs, AST-audited zero-float SymPy verifiers, numerical benchmarks, figure-generation scripts, frozen JSON certificates, and continuous-integration workflows are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2} (tag \texttt{v1.0.3}). One-command reproduction compiles all three Lean~4.36.0 modules with \texttt{-DwarningAsError=true}, runs \texttt{AuditAxioms.lean}, regenerates all JSON certificates and Figure~\ref{fig:audit}, and executes \texttt{pytest -W error}.
 
 \paragraph{AI assistance disclosure.}
 Directed by Lluis Eriksson, who verified every mathematical statement, proof, and formalization. AI systems (OpenAI Codex in Version~1; Google Antigravity in this Version~2 upgrade) assisted with literature verification, algebraic derivations, standalone Lean~4 formalization, symbolic/numerical verification scripts, plotting, and manuscript drafting.
