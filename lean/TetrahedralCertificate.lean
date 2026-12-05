@@ -222,4 +222,19 @@ theorem tetrahedral_root_bracket_hi :
     100000 ^ 4 < A_hom 16797 100000 := by
   decide
 
+/-- Exact evaluation A(1/3) = 320/81 (since 3^4 = 81). -/
+theorem tetrahedral_A_at_one_third :
+    A_hom 1 3 = 320 ∧ (3 : Int) ^ 4 = 81 := by
+  decide
+
+/-- Exact rational root isolation for the second zero A(z_1) = 3 on (0, 1/3):
+    z_1 ∈ (30019/100000, 30020/100000) (corresponding to y_1 ∈ (0.72170, 0.72171)). -/
+theorem tetrahedral_second_root_bracket_lo :
+    A_hom 30019 100000 < 3 * 100000 ^ 4 := by
+  decide
+
+theorem tetrahedral_second_root_bracket_hi :
+    3 * 100000 ^ 4 < A_hom 30020 100000 := by
+  decide
+
 end TetrahedralCertificate

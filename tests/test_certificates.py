@@ -51,7 +51,9 @@ def test_exact_tetrahedral() -> None:
     assert res["all_24_orders_verified"] is True
     assert res["anti_automorphism_verified"] is True
     assert res["z0_exact_bracket"] == ["4199/25000", "16797/100000"]
+    assert res["A_at_one_third"] == "320/81"
     assert res["y0_exact_bracket"] == ["45569/100000", "4557/10000"]
+    assert res["y1_exact_bracket"] == ["7217/10000", "72171/100000"]
 
 
 def test_exact_four_kick_rational_certificate() -> None:

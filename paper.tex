@@ -43,7 +43,7 @@
 
 \date{5 December 2026\\[0.25em]
 \small AIRR Record \href{https://airr.science/papers/ARR-2026-3SDH8JSK73925RXK/}{\texttt{ARR-2026-3SDH8JSK73925RXK}} (Version 2)\\
-\small Code \& Lean 4 Archive: \href{https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2}{\texttt{github.com/lluiseriksson/reflection-positivity-forgotten-order-v2}} (\texttt{v1.0.0})}
+\small Code \& Lean 4 Archive: \href{https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2}{\texttt{github.com/lluiseriksson/reflection-positivity-forgotten-order-v2}} (\texttt{v1.0.1})}
 
 \begin{document}
 \maketitle
@@ -63,9 +63,9 @@ For the regular tetrahedral four-kick qubit loop we solve the finite-pulse trans
 \[
   \lambda(y) = \frac{4(c^2 - s^2)^2 p(c,s)^2 - 1}{3} = \frac{(A(s^2)-3)(A(s^2)-1)}{3},
 \]
-with $c = \cos(\sqrt{3}\,y)$, $s = \sin(\sqrt{3}\,y)/\sqrt{3}$, and $p(c,s) = c^6 + 13c^4 s^2 + 35c^2 s^4 + 79s^6$. Sum-of-squares monotonicity of $A'(z)$ and zero-float rational bounds isolate its unique first positivity zero at $0.45569 < y_0 < 0.45570$ ($y_0 = 0.455698535295322\ldots$), and for $0 < y < y_0$ its OS mass expands as $m_y = \tfrac{64}{3} - 128y^2 + \tfrac{46528}{45}y^4 - \tfrac{276096}{35}y^6 + O(y^8)$.
+with $c = \cos(\sqrt{3}\,y)$, $s = \sin(\sqrt{3}\,y)/\sqrt{3}$, and $p(c,s) = c^6 + 13c^4 s^2 + 35c^2 s^4 + 79s^6$. Sum-of-squares monotonicity of $A'(z)$ and zero-float rational bounds isolate its smallest positive zero at $0.45569 < y_0 < 0.45570$ ($y_0 = 0.455698535295322\ldots$, solving $A(s^2)=1$; a second zero solving $A(s^2)=3$ lies at $0.72170 < y_1 < 0.72171$), and for $0 < y < y_0$ its OS mass expands as $m_y = \tfrac{64}{3} - 128y^2 + \tfrac{46528}{45}y^4 - \tfrac{276096}{35}y^6 + O(y^8)$.
 
-Finally, we convert the spectral-edge question into a complete finite-depth Hausdorff certificate for a self-adjoint operator $T$ observed through $W \succeq 0$ ($W \ne 0$). If $T$ has $s \ge 1$ distinct $W$-visible eigenvalues, moments through degree $2s-1$ certify visible support in $[0,\theta]$ exactly, with uniformly sharp depth $s-1$. Applied via the resolvent to a balanced four-kick rational frame, the exact gap $\tfrac{10}{3}$ is certified by a rank-one positive semidefinite localizer ($\det U_1^{3/8} = 0$), whereas the false claim $4$ is refuted in exact rational arithmetic by $q = (-\tfrac{8}{3}, \tfrac{88}{9})^\top$ with $q^\top U_1^{1/3} q = -\tfrac{1}{64} < 0$. A Wishart--Loewner confidence band yields non-asymptotic type-I control for independent Gaussian correlator sketches—including singular covariances, adaptive post-data witnesses, and a purely integer-step $T^2$ variant requiring no half-integer powers $T^{k/2}$. All finite algebraic, combinatorial, tetrahedral, and rational Hausdorff layers are machine-checked in standalone zero-Mathlib Lean~4.36.0 ($31$ theorems, zero \texttt{sorry}, zero warnings, zero custom axioms), accompanied by an AST-audited zero-float SymPy verifier and a deterministic numerical audit.
+Finally, we convert the spectral-edge question into a complete finite-depth Hausdorff certificate for a self-adjoint operator $T$ observed through $W \succeq 0$ ($W \ne 0$). If $T$ has $s \ge 1$ distinct $W$-visible eigenvalues, moments through degree $2s-1$ certify visible support in $[0,\theta]$ exactly for every $\theta \ge 0$, with uniformly sharp depth $s-1$ for every $\theta > 0$ (whereas at $\theta = 0$ depth $1$ already suffices). Applied via the resolvent to a balanced four-kick rational frame, the exact gap $\tfrac{10}{3}$ is certified by a rank-one positive semidefinite localizer ($\det U_1^{3/8} = 0$), whereas the false claim $4$ is refuted in exact rational arithmetic by $q = (-\tfrac{8}{3}, \tfrac{88}{9})^\top$ with $q^\top U_1^{1/3} q = -\tfrac{1}{64} < 0$. A Wishart--Loewner confidence band yields non-asymptotic type-I control for independent Gaussian correlator sketches---including singular covariances, adaptive post-data witnesses, and (under the maintained assumption $T \succeq 0$) a purely integer-step $T^2$ variant requiring no half-integer powers $T^{k/2}$. All finite algebraic, combinatorial, tetrahedral polynomial, and rational Hausdorff layers are machine-checked in standalone zero-Mathlib Lean~4.36.0 ($34$ theorems, zero \texttt{sorry}, zero warnings, zero custom axioms), accompanied by an AST-audited zero-float SymPy verifier and a deterministic numerical audit; the continuous-variable functional-calculus, Magnus/Taylor remainder, and Gaussian concentration theorems are proved analytically in the text.
 \end{abstract}
 
 \section{Question, answer, and novelty boundary}
@@ -117,7 +117,7 @@ We assume \emph{central balance}:
   B := \sum_{j=1}^m h_j \in Z(\mathcal{A}).
   \label{eq:central-balance}
 \end{equation}
-Central components act trivially under conjugation on $\mathcal{A}$. For each $j \in \{1,\dots,m\}$, choose $z_j \in Z(\mathcal{A})$ attaining the operator-norm quotient distance $\dist(h_j, Z(\mathcal{A})) = \inf_{z \in Z(\mathcal{A})} \|h_j - z\|_\infty$, and define the reduced kicks and quotient action
+Central components act trivially under conjugation on $\mathcal{A}$. For each $j \in \{1,\dots,m\}$ and each simple block $M_{d_a}(\mathbb{C})$ with Hermitian component $h_j^{(a)}$ having extreme real eigenvalues $\lambda_{\min}^{(a)} \le \lambda_{\max}^{(a)}$, any central scalar $z_a = \alpha_a + i\beta_a \in \mathbb{C}$ satisfies $\|h_j^{(a)} - z_a I\|_\infty = \max_k \sqrt{(\lambda_k - \alpha_a)^2 + \beta_a^2}$, which is uniquely minimized by the real midpoint $z_a = \tfrac{1}{2}(\lambda_{\min}^{(a)} + \lambda_{\max}^{(a)}) \in \mathbb{R}$. Hence the unique minimizer $z_j \in Z(\mathcal{A})$ attaining $\dist(h_j, Z(\mathcal{A})) = \inf_{z \in Z(\mathcal{A})} \|h_j - z\|_\infty$ is automatically self-adjoint ($z_j = z_j^*$), so the reduced kicks $r_j := h_j - z_j$ are Hermitian ($r_j = r_j^*$). Define the quotient action
 \begin{equation}
   r_j := h_j - z_j, \qquad S := \sum_{j=1}^m \|r_j\|_\infty = \sum_{j=1}^m \dist(h_j, Z(\mathcal{A})).
   \label{eq:quotient-action}
@@ -158,7 +158,7 @@ By construction, $T_y$ is unital, trace-preserving, and completely positive (a r
 
 \begin{theorem}[Physical transfer positivity]
 \label{thm:positivity}
-Under~\eqref{eq:central-balance}--\eqref{eq:Ty-def}, $T_y$ is Hilbert--Schmidt self-adjoint for every $y \in \mathbb{R}$. Moreover, if $4|y|S < \pi/2$ (equivalently $|y|S < \pi/8$), then
+Under~\eqref{eq:quotient-action}--\eqref{eq:Ty-def} (without requiring central balance~\eqref{eq:central-balance}), $T_y$ is Hilbert--Schmidt self-adjoint for every $y \in \mathbb{R}$. Moreover, if $4|y|S < \pi/2$ (equivalently $|y|S < \pi/8$), then
 \begin{equation}
   \cos(4|y|S)\, I \le T_y \le I
   \label{eq:cos-bound}
@@ -173,7 +173,15 @@ By~\eqref{eq:V-reversal}, $R_{\sigma^R, y} = \Ad_{V_{\sigma,y}^*} = R_{\sigma,y}
 \]
 which is manifestly self-adjoint.
 
-For each order $\sigma$, $V_{\sigma,y}$ is the product of $2m$ unitary exponentials $e^{\pm iy r_j}$ whose generator operator norms sum to $2|y|S$. Joining the identity to $V_{\sigma,y}$ along the piecewise geodesic path generated sequentially by these $2m$ kicks produces a smooth curve in the unitary group $\mathcal{U}(\mathcal{A})$ of operator-norm length at most $2|y|S$. Because $2|y|S < \pi/4 < \pi$, every eigenvalue $e^{-i\kappa_p}$ of $V_{\sigma,y}$ has eigenphase $|\kappa_p| \le 2|y|S$, so $V_{\sigma,y} = e^{-i K_{\sigma,y}}$ for a Hermitian $K_{\sigma,y} \in \mathcal{A}$ with $\|K_{\sigma,y}\|_\infty \le 2|y|S$. Consequently, the spectral oscillation of $K_{\sigma,y}$ satisfies $|\kappa_p - \kappa_q| \le 4|y|S < \pi/2$. In an orthonormal eigenbasis $\{|p\rangle\}$ of $K_{\sigma,y}$, the matrix units $|p\rangle\langle q|$ form an orthonormal eigenbasis of $\tfrac{1}{2}(\Ad_{V_{\sigma,y}} + \Ad_{V_{\sigma,y}}^*)$ with eigenvalues $\cos(\kappa_p - \kappa_q) \in [\cos(4|y|S), 1]$. Convex averaging over $\mu$ yields~\eqref{eq:cos-bound}.
+For each order $\sigma$, write $V_{\sigma,y} = e^{-i A_{2m}} \cdots e^{-i A_1}$ as the product of $2m$ unitary exponentials with Hermitian generators $A_\ell = \pm y r_{j_\ell}$ satisfying $\sum_{\ell=1}^{2m} \|A_\ell\|_\infty = 2|y|S$. Construct the continuous, piecewise real-analytic unitary path $W(t)$ ($t \in [0, 2m]$) starting at $W(0) = I$ and setting $W(\ell - 1 + s) := e^{-i s A_\ell} W(\ell - 1)$ on each subinterval $s \in [0, 1]$ ($\ell = 1, \dots, 2m$), so $W(2m) = V_{\sigma,y}$. Because $s \mapsto W(\ell - 1 + s)$ is a real-analytic one-parameter family of unitary matrices on $[0, 1]$, Rellich's analytic perturbation theorem provides continuous, piecewise real-analytic eigenangle branches $\theta_p(t) \in \mathbb{R}$ with $\theta_p(0) = 0$ and piecewise real-analytic orthonormal eigenvectors $u_p(t)$ satisfying $W(t) u_p(t) = e^{-i\theta_p(t)} u_p(t)$. Differentiating on the $\ell$-th subinterval gives
+\[
+  (-i A_\ell W) u_p + W u_p' = -i\theta_p' e^{-i\theta_p} u_p + e^{-i\theta_p} u_p'.
+\]
+Taking the inner product with $W u_p = e^{-i\theta_p} u_p$ and using unitarity $\langle W u_p, W u_p' \rangle = \langle u_p, u_p' \rangle$ cancels the eigenvector-derivative terms identically, yielding
+\[
+  \theta_p'(t) = \langle W(t) u_p(t),\, A_\ell\, W(t) u_p(t) \rangle \quad \Longrightarrow \quad |\theta_p'(t)| \le \|A_\ell\|_\infty.
+\]
+Integrating from $t = 0$ to $t = 2m$ shows that every eigenvalue $e^{-i\kappa_p} = e^{-i\theta_p(2m)}$ of $V_{\sigma,y}$ satisfies $|\kappa_p| \le \sum_{\ell=1}^{2m} \|A_\ell\|_\infty = 2|y|S < \pi/4 < \pi$. Hence $V_{\sigma,y} = e^{-i K_{\sigma,y}}$ for a Hermitian $K_{\sigma,y} \in \mathcal{A}$ whose spectral oscillation satisfies $|\kappa_p - \kappa_q| \le 4|y|S < \pi/2$. In an orthonormal eigenbasis $\{|p\rangle\}$ of $K_{\sigma,y}$, the matrix units $|p\rangle\langle q|$ form an orthonormal eigenbasis of $\tfrac{1}{2}(\Ad_{V_{\sigma,y}} + \Ad_{V_{\sigma,y}}^*)$ with eigenvalues $\cos(\kappa_p - \kappa_q) \in [\cos(4|y|S), 1]$. Convex averaging over $\mu$ yields~\eqref{eq:cos-bound}.
 \end{proof}
 
 Notice that $T_y = T_y^*$ is tracial detailed balance with respect to the tracial GNS inner product; it should not be confused with KMS detailed balance at a nontrivial Gibbs state~\cite{Alicki76,KFGV77}.
@@ -370,11 +378,12 @@ Its small-pulse expansion is
   \lambda(y) = 1 - \frac{256}{3}y^4 + 512y^6 - \frac{7424}{15}y^8 - \frac{1274368}{105}y^{10} + \frac{53662208}{525}y^{12} + O(y^{14}).
   \label{eq:lambda-series}
 \end{equation}
-The first positive zero $y_0 > 0$ of $\lambda(y)$ is unique on $(0, \pi/(2\sqrt{3}))$, corresponds to the unique positive root $z_0 = \sin^2(\sqrt{3}\,y_0)/3 \in (0.16796, 0.16797)$ of $A(z) = 1$, and satisfies
+On $(0, \pi/(2\sqrt{3}))$, the strictly increasing map $z(y) = \sin^2(\sqrt{3}\,y)/3 \in (0, 1/3)$ crosses $A(z) = 1$ at a unique point $z_0 \in (0.16796, 0.16797)$ and crosses $A(z) = 3$ at a unique point $z_1 \in (0.30019, 0.30020)$. Thus $\lambda(y)$ has exactly two zeros on $(0, \pi/(2\sqrt{3}))$: its smallest positive zero $y_0$ (with $\lambda(y) > 0$ on $[0, y_0)$ and $\lambda(y) < 0$ on $(y_0, y_1)$) satisfies
 \begin{equation}
-  0.45569 < y_0 < 0.45570, \qquad y_0 = 0.455698535295322\ldots
+  0.45569 < y_0 < 0.45570, \qquad y_0 = 0.455698535295322\ldots,
   \label{eq:y0-root}
 \end{equation}
+while the second positive zero satisfies $0.72170 < y_1 < 0.72171$ ($y_1 = 0.72170097\ldots$).
 For every $0 < y < y_0$, the exact OS mass and finite nuclear mixing index are
 \begin{align}
   m_y &= -\frac{\log \lambda(y)}{4y^4} = \frac{64}{3} - 128y^2 + \frac{46528}{45}y^4 - \frac{276096}{35}y^6 + O(y^8), \label{eq:my-tet} \\
@@ -414,10 +423,10 @@ whence $\lambda = \bigl((2 - A)^2 - 1\bigr)/3 = (A - 3)(A - 1)/3$, proving~\eqre
 \[
   A'(z) = 128z(16z^2 - 6z + 1) = 8z\bigl((16z - 3)^2 + 7\bigr) > 0 \qquad \forall\,z > 0.
 \]
-Hence $A$ is strictly increasing on $(0, \infty)$ with $A(0) = 0$ and $A(1/3) = 448/81 > 1$, so $A(z) = 1$ has a unique root $z_0 \in (0, 1/3)$. Exact rational evaluation gives $A(16796/100000) < 1 < A(16797/100000)$, isolating $z_0 \in (0.16796, 0.16797)$. Because $z(y) = \sin^2(\sqrt{3}\,y)/3 = (1 - \cos(2\sqrt{3}\,y))/6$ is strictly increasing on $(0, \pi/(2\sqrt{3}))$, exact alternating Taylor bounds on $\cos(2\sqrt{3}\,y) = \sum_{k=0}^\infty (-1)^k (12y^2)^k / (2k)!$ at $y_{\mathrm{lo}} = 45569/100000$ and $y_{\mathrm{hi}} = 45570/100000$ certify $A(z(y_{\mathrm{lo}})) < 1 < A(z(y_{\mathrm{hi}}))$ in pure rational arithmetic, proving~\eqref{eq:y0-root}. Taylor expansion of~\eqref{eq:lambda-exact} and $-\log\lambda(y)/(4y^4)$ establishes~\eqref{eq:lambda-series} and~\eqref{eq:my-tet};~\eqref{eq:nu-tet} follows from $\spec(T_y) = \{1, \lambda(y), \lambda(y), \lambda(y)\}$.
+Hence $A$ is strictly increasing on $(0, \infty)$ with $A(0) = 0$ and $A(1/3) = (512 - 768 + 576)/81 = 320/81 > 3 > 1$, so $A(z) = 1$ and $A(z) = 3$ each have a unique root in $(0, 1/3)$, ordered $0 < z_0 < z_1 < 1/3$. Exact rational evaluation gives $A(16796/100000) < 1 < A(16797/100000)$ and $A(30019/100000) < 3 < A(30020/100000)$, isolating $z_0 \in (0.16796, 0.16797)$ and $z_1 \in (0.30019, 0.30020)$ (both machine-checked in Lean~4). Because $z(y) = \sin^2(\sqrt{3}\,y)/3 = (1 - \cos(2\sqrt{3}\,y))/6$ is strictly increasing on $(0, \pi/(2\sqrt{3}))$, exact alternating Taylor bounds on $\cos(2\sqrt{3}\,y) = \sum_{k=0}^\infty (-1)^k (12y^2)^k / (2k)!$ certify $A(z(45569/100000)) < 1 < A(z(45570/100000))$ and $A(z(72170/100000)) < 3 < A(z(72171/100000))$ in pure rational arithmetic, proving~\eqref{eq:y0-root} and the bracket for $y_1$. Taylor expansion of~\eqref{eq:lambda-exact} and $-\log\lambda(y)/(4y^4)$ establishes~\eqref{eq:lambda-series} and~\eqref{eq:my-tet};~\eqref{eq:nu-tet} follows from $\spec(T_y) = \{1, \lambda(y), \lambda(y), \lambda(y)\}$.
 \end{proof}
 
-Notice that the architecture-independent universal window from Theorem~\ref{thm:positivity} is $|y| < \pi/(32\sqrt{3}) \approx 0.056681$, whereas the symmetry-resolved positivity window extends to $y_0 \approx 0.455699$---an eightfold enlargement quantifying the conservatism of a worst-case action bound.
+Notice that the architecture-independent universal positivity bound from Theorem~\ref{thm:positivity} guarantees positivity on $|y| < \pi/(32\sqrt{3}) \approx 0.056681$, whereas the symmetry-resolved exact threshold extends to $y_0 \approx 0.455699$ (a worst-case-versus-exact ratio of roughly $8.04$, illustrating the conservatism of an architecture-independent action bound rather than a like-for-like comparison). Similarly, the universal mass-error bound $\varepsilon_y = \tfrac{64}{45}S^6 y^2$ in Theorem~\ref{thm:mass} requires $|y| < 0.01165$ to ensure $\varepsilon_y < \gamma = 64/3$ on the tetrahedron, far inside the exact regime where $m_y$ closely tracks $64/3$.
 
 \section{Complete finite-depth Hausdorff certificates}
 \label{sec:hausdorff}
@@ -451,18 +460,18 @@ Let $T = T^*$ on $\mathcal{H}$ ($\dim \mathcal{H} = D$) and $W \succeq 0$ ($W \n
   S_{s-1} \succeq 0 \qquad \text{and} \qquad U_{s-1}^\theta \succeq 0.
   \label{eq:hausdorff-cond}
 \end{equation}
-If $T \succeq 0$ is already known, $S_{s-1} \succeq 0$ holds automatically. If $s$ is unknown, depth $D - 1$ always suffices. Moments through degree $2s - 1$ are used, and depth $s - 1$ is uniformly sharp.
+If $T \succeq 0$ is already known, $S_{s-1} \succeq 0$ holds automatically. If $s$ is unknown, depth $D - 1$ always suffices. Moments through degree $2s - 1$ are used. Moreover, for every strictly positive edge $\theta > 0$ (and $s \ge 2$), the depth $s - 1$ is uniformly sharp; at the degenerate endpoint $\theta = 0$, depth $N = 1$ already suffices for every $s \ge 1$ (and depth $N = 0$ suffices if $T \succeq 0$).
 \end{theorem}
 
 \begin{proof}
-For any coefficient vector $q = (q_0, \dots, q_N)^\top \in \mathbb{C}^{N+1}$ and polynomial $q(v) = \sum_{i=0}^N q_i v^i$, substituting~\eqref{eq:visible-moments} gives
+This packages classical finite-atomic Gauss-quadrature and truncated moment theory~\cite{Hausdorff21a,Hausdorff21b,CF00} into an explicit visible-edge test. For any coefficient vector $q = (q_0, \dots, q_N)^\top \in \mathbb{C}^{N+1}$ and polynomial $q(v) = \sum_{i=0}^N q_i v^i$, substituting~\eqref{eq:visible-moments} gives
 \begin{align}
   q^* S_N q &= \sum_{a=1}^s w_a v_a\, |q(v_a)|^2, \label{eq:quad-S} \\
   q^* U_N^\theta q &= \sum_{a=1}^s w_a (\theta - v_a)\, |q(v_a)|^2. \label{eq:quad-U}
 \end{align}
 If $0 \le v_a \le \theta$ for all $a = 1,\dots,s$, then~\eqref{eq:quad-S}--\eqref{eq:quad-U} are manifestly nonnegative for every $N \ge 0$. Conversely, suppose some visible node $v_{a_0}$ satisfies $v_{a_0} > \theta$. The degree-$(s-1)$ Lagrange polynomial $q(v) := \prod_{b \ne a_0}(v - v_b)$ satisfies $q(v_b) = 0$ for all $b \ne a_0$ and $q(v_{a_0}) \ne 0$, whence $q^* U_{s-1}^\theta q = w_{a_0}(\theta - v_{a_0})|q(v_{a_0})|^2 < 0$. An offending node $v_{a_0} < 0$ is detected identically by $q^* S_{s-1} q < 0$.
 
-For uniform sharpness of depth $s-1$ (when $s \ge 2$), choose $s-1$ distinct nodes in $(0, \theta)$ with positive weights; their degree-$(s-2)$ upper localizer $U_{s-2}^\theta$ is strictly positive definite (a nonzero polynomial of degree $\le s-2$ cannot vanish at all $s-1$ nodes). Adjoining an $s$-th node $v_s > \theta$ with sufficiently small weight $w_s > 0$ preserves $U_{s-2}^\theta \succ 0$ by openness of the positive definite cone, whereas the degree-$(s-1)$ Lagrange witness detects $v_s > \theta$.
+For uniform sharpness of depth $s-1$ when $\theta > 0$ and $s \ge 2$, choose $s-1$ distinct nodes in the nonempty open interval $(0, \theta)$ with positive weights; their degree-$(s-2)$ upper localizer $U_{s-2}^\theta$ is strictly positive definite (a nonzero polynomial of degree $\le s-2$ cannot vanish at all $s-1$ nodes). Adjoining an $s$-th node $v_s > \theta$ with sufficiently small weight $w_s > 0$ preserves $U_{s-2}^\theta \succ 0$ by openness of the positive definite cone, whereas the degree-$(s-1)$ Lagrange witness detects $v_s > \theta$. By contrast, at $\theta = 0$, $U_1^0 = -S_1$, so $S_1 \succeq 0$ and $U_1^0 \succeq 0$ force $S_1 = 0$; in particular its $(0,1)$ entry $m_2 = \sum_{a=1}^s w_a v_a^2$ vanishes, which with $w_a > 0$ implies $v_a = 0$ for every $a = 1,\dots,s$ (and when $T \succeq 0$ is already known, $U_0^0 = -m_1 \ge 0$ forces $m_1 = \sum_{a=1}^s w_a v_a = 0$, hence $v_a = 0$ already at depth $0$).
 \end{proof}
 
 For the OS transfer $T_y = e^{-4y^4 H_y}$ ($0 < |y|S < \pi/8$), a visible mass lower bound $m_y \ge \delta$ is equivalent to $v_a \le \theta = e^{-4y^4 \delta}$ on $\mathcal{A}_0$. If $W > 0$ (strictly positive definite), every eigenspace is visible and the qualifier ``visible'' drops; without $W > 0$, it cannot: for $T = \mathrm{diag}(1/4, 3/4)$, $W = \mathrm{diag}(1, 0)$, and $\theta = 1/2$, every localizer $U_N^{1/2}$ passes ($U_N^{1/2} \succeq 0$ for all $N$) even though the full spectral edge is $3/4$.
@@ -472,12 +481,12 @@ For exact rational arithmetic on a positive semidefinite curvature-frame operato
   b_n := x_0^n \Tr\bigl((K + x_0 I)^{-(n+1)}\bigr), \qquad n = 0, 1, 2, \dots
   \label{eq:resolvent-moments}
 \end{equation}
-This is~\eqref{eq:moments} for $T := x_0 (K + x_0 I)^{-1} \succ 0$ and $W := (K + x_0 I)^{-1} \succ 0$ (strictly positive definite, so every eigenspace of $K$ is visible). If $K$ has $r$ distinct eigenvalues, Theorem~\ref{thm:hausdorff} yields
+This is~\eqref{eq:moments} for $T := x_0 (K + x_0 I)^{-1} \succ 0$ and $W := (K + x_0 I)^{-1} \succ 0$ (strictly positive definite, so every eigenspace of $K$ is visible). If $K$ has $r$ distinct eigenvalues, then for every $c > -x_0$ (in particular every $c \ge 0$, ensuring $\theta > 0$) Theorem~\ref{thm:hausdorff} yields
 \begin{equation}
-  K \succeq c I \quad \Longleftrightarrow \quad U_{r-1}^\theta \succeq 0, \qquad \theta = \frac{x_0}{c + x_0}.
+  K \succeq c I \quad \Longleftrightarrow \quad U_{r-1}^\theta \succeq 0, \qquad \theta = \frac{x_0}{c + x_0} > 0.
   \label{eq:resolvent-equiv}
 \end{equation}
-When a known kernel of dimension $z$ (such as $\mathbb{C}I$ for $K = -Q$ on $M_d(\mathbb{C})$) must be projected out, subtracting $z/x_0$ from every $b_n$ isolates the moments of $K|_{\ker(K)^\perp}$. Whenever $K$, $x_0$, and $c$ are rational, every moment $b_n$ and localizer $U_N^\theta$ is exact rational: exact $LDL^\top$ certifies positivity, while a single rational vector $q$ with $q^\top U_N^\theta q < 0$ refutes $K \succeq cI$.
+When a known kernel of dimension $z$ (such as $\mathbb{C}I$ for $K = -Q$ on $M_d(\mathbb{C})$) must be projected out, subtracting $z/x_0$ from every $b_n$ isolates the moments of $K|_{\ker(K)^\perp}$, and the complete certificate depth becomes $r_+ - 1$, where $r_+$ is the number of distinct nonzero eigenvalues of $K$. Whenever $K$, $x_0$, and $c$ are rational, every moment $b_n$ and localizer $U_N^\theta$ is exact rational: exact $LDL^\top$ certifies positivity, while a single rational vector $q$ with $q^\top U_N^\theta q < 0$ refutes $K \succeq cI$. Note that when the full matrix $K$ is directly available in memory, direct exact $LDL^\top$ of $K - cI$ is simpler; the value of~\eqref{eq:resolvent-equiv} is that it operates solely from scalar trace/correlator moments $b_n$ without requiring access to the matrix entries of $K$.
 
 \section{An exact rational four-kick certificate}
 \label{sec:rational}
@@ -593,21 +602,21 @@ Under $H_0$, \eqref{eq:block-quad} gives $\mathbf{U}_N^\theta(K) \succeq 0$. On 
 
 \begin{corollary}[Purely integer-step Euclidean sketches via $T^2$]
 \label{cor:integer-step}
-Suppose only integer-step sketches $w_{k,a} := T^k \psi_a$ ($k = 0,\dots,2N+1$; no half-integer powers $T^{k/2}$) are available, producing $z_r^{\mathrm{int}} \sim \mathcal{N}(0, K_{\mathrm{int}})$ with diagonal blocks $B_k(K_{\mathrm{int}})_{a,b} = \langle \psi_a, (T^2)^k \psi_b \rangle$. Because $T \succeq 0$ implies $T \preceq \theta I \iff T^2 \preceq \theta^2 I$ (for $\theta \ge 0$), replacing $\theta$ by $\theta^2$ in~\eqref{eq:sdp-test} yields a purely integer-step test of $H_0 : 0 \preceq T \preceq \theta I$ with the exact same non-asymptotic type-I error bound $\le \alpha$, including singular $K_{\mathrm{int}}$ and adaptive witnesses.
+Maintain the positivity assumption $T = T^\top \succeq 0$ (for instance, as certified by Theorem~\ref{thm:positivity}). Suppose only integer-step sketches $w_{k,a} := T^k \psi_a$ ($k = 0,\dots,2N+1$; no half-integer powers $T^{k/2}$) are available, producing $z_r^{\mathrm{int}} \sim \mathcal{N}(0, K_{\mathrm{int}})$ with diagonal blocks $B_k(K_{\mathrm{int}})_{a,b} = \langle \psi_a, (T^2)^k \psi_b \rangle$. Under the maintained assumption $T \succeq 0$, the null hypothesis $H_0 : T \preceq \theta I$ ($\theta \ge 0$) is equivalent to $T^2 \preceq \theta^2 I$, so replacing $\theta$ by $\theta^2$ in~\eqref{eq:sdp-test} yields a purely integer-step test of $H_0$ with the exact same non-asymptotic type-I error bound $\le \alpha$, including singular $K_{\mathrm{int}}$ and adaptive witnesses. (Negative eigenvalues of $T$ would not be detected by $T^2$ alone, so $T \succeq 0$ is maintained rather than tested.)
 \end{corollary}
 
 \begin{proof}
-Apply Theorem~\ref{thm:wishart} and Corollary~\ref{cor:adaptive} to the positive semidefinite operator $T^2 \succeq 0$ with upper edge $\theta^2$, noting that on $[0,\infty)$ the scalar spectral inequality $v \le \theta \iff v^2 \le \theta^2$ is exact.
+Apply Theorem~\ref{thm:wishart} and Corollary~\ref{cor:adaptive} to the positive semidefinite operator $T^2 \succeq 0$ with upper edge $\theta^2$, noting that on $[0,\infty)$ the scalar spectral inequality $v \le \theta \iff v^2 \le \theta^2$ is exact. Note also that adding cross-lag symmetry constraints $Q_{k,\ell} = B_{(k+\ell)/2}(Q)$ (for even $k+\ell$) to~\eqref{eq:sdp-test} retains feasibility of $Q = K$ and can tighten statistical power; finite-sample power analysis is left outside the present scope.
 \end{proof}
 
 \section{Machine-checked Lean~4, zero-float SymPy, and numerical verification}
 \label{sec:verification}
 
-Every finite algebraic, combinatorial, spectral, tetrahedral, and rational Hausdorff layer of this manuscript is independently verified across three complementary artifacts archived at \url{https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2} (MIT license, release tag \texttt{v1.0.0}, automated GitHub Actions CI):
+Every finite algebraic, combinatorial, tetrahedral polynomial, and rational Hausdorff layer of this manuscript is independently verified across three complementary artifacts archived at \url{https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2} (MIT license, release tag \texttt{v1.0.1}, automated GitHub Actions CI); the continuous-variable functional-calculus, Magnus/Taylor remainder, and Gaussian-concentration steps are proved analytically in Sections~\ref{sec:rp-window}, \ref{sec:curvature}, and~\ref{sec:gaussian}:
 \begin{enumerate}[nosep]
-  \item \textbf{Standalone zero-Mathlib Lean~4.36.0 formalization} ($31$ exported theorems across \texttt{\small ReflectionPositivityCore.lean}, \texttt{\small TetrahedralCertificate.lean}, and \texttt{\small HausdorffCertificates.lean}, compiled with \texttt{\small lean -DwarningAsError=true} and audited by \texttt{\small AuditAxioms.lean}): zero \texttt{sorry}, zero warnings, zero \texttt{native\_decide}, and zero custom axioms (strictly standard Lean core axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+  \item \textbf{Standalone zero-Mathlib Lean~4.36.0 formalization} ($34$ exported theorems across \texttt{\small ReflectionPositivityCore.lean}, \texttt{\small TetrahedralCertificate.lean}, and \texttt{\small HausdorffCertificates.lean}, compiled with \texttt{\small lean -DwarningAsError=true} and audited by \texttt{\small AuditAxioms.lean}): zero \texttt{sorry}, zero warnings, zero \texttt{native\_decide}, and zero custom axioms (strictly standard Lean core axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
   \item \textbf{AST-audited zero-float SymPy verifier} (\texttt{src/verify\_zero\_float.py}, audited by \texttt{tests/test\_certificates.py} under \texttt{pytest -W error}): strictly forbids floating-point literals, \texttt{float()}, \texttt{.evalf()}, \texttt{numpy}, \texttt{scipy}, and \texttt{math}. It independently verifies Proposition~\ref{prop:uniform-reduction}, all $24$ tetrahedral orders and anti-automorphism $\Phi$, factorization~\eqref{eq:lambda-exact}, series~\eqref{eq:lambda-series} and~\eqref{eq:my-tet}, the zero-float rational bracket~\eqref{eq:y0-root}, rational localizers~\eqref{eq:U1-true}--\eqref{eq:U1-false}, and the invisible-eigenspace and nonnormal counterexamples. Output \texttt{data/exact\_certificates.json} SHA-256:\\
-  \texttt{\small 3a5eede06375677ab251f6f66f0633ccf1524284258189befea2b10f25181411}.
+  \texttt{\small fde2389462f55c214244c80637f2489d97e1a616b0095543b7fa1cadfb184da2}.
   \item \textbf{Deterministic numerical and Monte Carlo audit} (\texttt{src/numerical\_audit.py}, seed \texttt{20261205}):
   \begin{itemize}[nosep]
     \item \emph{Tetrahedral $48$-pulse sweep ($y \in [0.01, 0.48]$):} maximum operator-norm discrepancy between direct $24$-order matrix evaluation and~\eqref{eq:lambda-exact} is $1.28 \times 10^{-15}$; log--log mass-error slope on $y \in [0.005, 0.04]$ is $1.995$, confirming the proved $O(y^2)$ rate; bisection root $y_0 = 0.455698535295322$.
@@ -622,7 +631,7 @@ Every finite algebraic, combinatorial, spectral, tetrahedral, and rational Hausd
 
 \begin{table}[t]
 \centering
-\caption{Summary of the standalone zero-Mathlib Lean~4.36.0 formalization ($31$ exported theorems, zero \texttt{sorry}, zero warnings, zero custom axioms).}
+\caption{Summary of the standalone zero-Mathlib Lean~4.36.0 formalization ($34$ exported theorems, zero \texttt{sorry}, zero warnings, zero custom axioms; covers finite algebraic, combinatorial, tetrahedral polynomial, and rational Hausdorff layers).}
 \label{tab:lean}
 \footnotesize
 \begin{tabular}{@{}l c >{\raggedright\arraybackslash}p{8.8cm}@{}}
@@ -631,7 +640,7 @@ Every finite algebraic, combinatorial, spectral, tetrahedral, and rational Hausd
 \midrule
 \texttt{ReflectionPositivityCore.lean} & 10 & Site/link reflection identities (Cor.~\ref{cor:rp-forms}); $S_3$/$S_4$ covariances \& noncommutative central-balance reduction (Prop.~\ref{prop:uniform-reduction}); $(4S)^6/(4\cdot 720) = \tfrac{64}{45}S^6$; $v \le \theta \Leftrightarrow v^2 \le \theta^2$ (Cor.~\ref{cor:integer-step}) \\
 \addlinespace[3pt]
-\texttt{TetrahedralCertificate.lean} & 10 & All $24$ traces $= 2(c^2-s^2)p(c,s)$; full $3\times 3$ Bloch isotropy; anti-automorphism $\Phi$; $\Tr V = 2 - A(z)$ \& $(A-3)(A-1)$ factorization; SOS $A'(z) > 0$; $z_0 \in (0.16796, 0.16797)$ \\
+\texttt{TetrahedralCertificate.lean} & 13 & All $24$ traces $= 2(c^2-s^2)p(c,s)$; full $3\times 3$ Bloch isotropy; anti-automorphism $\Phi$; $\Tr V = 2 - A(z)$ \& $(A-3)(A-1)$ factorization; SOS $A'(z) > 0$; $A(1/3) = 320/81$; $z_0 \in (0.16796, 0.16797)$ \& $z_1 \in (0.30019, 0.30020)$ \\
 \addlinespace[3pt]
 \texttt{HausdorffCertificates.lean} & 11 & Quadratic forms~\eqref{eq:quad-S}--\eqref{eq:quad-U}; sufficiency \& Lagrange necessity (Thm.~\ref{thm:hausdorff}); exact $3G$, spectrum, $b_0\dots b_4$, SOS PSD $U_1^{3/8}$, refutation $-\tfrac{1}{64}$; Jordan blindness \\
 \bottomrule
@@ -641,7 +650,7 @@ Every finite algebraic, combinatorial, spectral, tetrahedral, and rational Hausd
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.96\linewidth]{figures/fig1_tetrahedral_and_hausdorff.pdf}
-  \caption{Finite-pulse and exact Hausdorff certificate audit. \textbf{(a)}~Exact tetrahedral transfer eigenvalue $\lambda(y)$, universal lower bound $\cos(4yS)$, and exact positivity zero $y_0 \approx 0.455699$. \textbf{(b)}~Exact OS mass $m_y$ and its small-pulse series through $y^4$ converging to the sharp curvature-frame gap $64/3$. \textbf{(c)}~Exact exponential decay of the finite nuclear mixing index $\nu_y(n) = 3\lambda(y)^n$. \textbf{(d)}~Least eigenvalue $\lambda_{\min}(U_1^\theta)$ of the degree-one upper Hausdorff localizer across claimed frame gaps $c$, vanishing at the true gap $10/3$ and turning strictly negative for $c > 10/3$ (including the refuted claim $c = 4$).}
+  \caption{Finite-pulse and exact Hausdorff certificate audit. \textbf{(a)}~Exact tetrahedral transfer eigenvalue $\lambda(y)$, universal lower bound $\cos(4yS)$ (plotted strictly on its validity window $[0, \pi/(32\sqrt{3}))$), and smallest positivity zero $y_0 \approx 0.455699$. \textbf{(b)}~Exact OS mass $m_y$ and its small-pulse series through $y^4$ converging to the sharp curvature-frame gap $64/3$. \textbf{(c)}~Exact exponential decay of the finite nuclear mixing index $\nu_y(n) = 3\lambda(y)^n$. \textbf{(d)}~Least eigenvalue $\lambda_{\min}(U_1^\theta)$ of the degree-one upper Hausdorff localizer across claimed frame gaps $c$, vanishing at the true gap $10/3$ and turning strictly negative for $c > 10/3$ (including the refuted claim $c = 4$).}
   \label{fig:audit}
 \end{figure}
 
@@ -668,7 +677,7 @@ Forgotten quantum order generates more than an asymptotic double-commutator diff
 For the regular tetrahedral four-kick loop, $A_4$ symmetry and an explicit trace-preserving anti-automorphism solve all $24$ orders in closed form, isolating the exact positivity threshold $y_0 \in (0.45569, 0.45570)$ and showing an eightfold margin over the universal window. The finite-depth Hausdorff layer turns spectral-edge claims into auditable exact rational certificates (certifying $10/3$ and refuting $4$ with exact witness value $-1/64$), while the Wishart--Loewner band---including its purely integer-step $T^2$ reduction---provides exact non-asymptotic type-I control under Gaussian sketches.
 
 \paragraph{Reproducibility.}
-All Lean~4 proofs, AST-audited zero-float SymPy verifiers, numerical benchmarks, figure-generation scripts, frozen JSON certificates, and continuous-integration workflows are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2} (tag \texttt{v1.0.0}). One-command reproduction compiles all three Lean~4.36.0 modules with \texttt{-DwarningAsError=true}, runs \texttt{AuditAxioms.lean}, regenerates all JSON certificates and Figure~\ref{fig:audit}, and executes \texttt{pytest -W error}.
+All Lean~4 proofs, AST-audited zero-float SymPy verifiers, numerical benchmarks, figure-generation scripts, frozen JSON certificates, and continuous-integration workflows are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2} (tag \texttt{v1.0.1}). One-command reproduction compiles all three Lean~4.36.0 modules with \texttt{-DwarningAsError=true}, runs \texttt{AuditAxioms.lean}, regenerates all JSON certificates and Figure~\ref{fig:audit}, and executes \texttt{pytest -W error}.
 
 \paragraph{AI assistance disclosure.}
 Directed by Lluis Eriksson, who verified every mathematical statement, proof, and formalization. AI systems (OpenAI Codex in Version~1; Google Antigravity in this Version~2 upgrade) assisted with literature verification, algebraic derivations, standalone Lean~4 formalization, symbolic/numerical verification scripts, plotting, and manuscript drafting.

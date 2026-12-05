@@ -11,7 +11,7 @@ Standalone zero-Mathlib **Lean 4.36.0** formalization, AST-audited zero-float **
 
 | Layer | File(s) | Scope | Status |
 | :--- | :--- | :--- | :--- |
-| **Lean 4.36.0** (zero-Mathlib) | `lean/ReflectionPositivityCore.lean`, `lean/TetrahedralCertificate.lean`, `lean/HausdorffCertificates.lean`, `lean/AuditAxioms.lean` | 31 exported theorems (`0 sorry`, `0 warnings`, `0 native_decide`, `0 custom axioms`) | Verified (`-DwarningAsError=true`) |
+| **Lean 4.36.0** (zero-Mathlib) | `lean/ReflectionPositivityCore.lean`, `lean/TetrahedralCertificate.lean`, `lean/HausdorffCertificates.lean`, `lean/AuditAxioms.lean` | 34 exported theorems (`0 sorry`, `0 warnings`, `0 native_decide`, `0 custom axioms`) | Verified (`-DwarningAsError=true`) |
 | **Zero-float SymPy** | `src/verify_zero_float.py` | AST-audited zero-float exact verification of Prop. 4.1, all 24 tetrahedral orders, anti-automorphism, series, rational root bracket, rational localizers, and counterexamples | Verified (`pytest -W error`) |
 | **Numerical & Wishart Audit** | `src/numerical_audit.py` | 48-pulse tetrahedral sweep, 128 random balanced loops, 400-trial singular-K Wishart-Loewner Monte Carlo (half-step & integer-step T^2) | Verified |
 | **Figures & Paper** | `src/generate_figures.py`, `paper.tex`, `references.bib` | Vector PDF Figure 1 + canonical AIRR v2 manuscript | Verified |

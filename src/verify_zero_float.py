@@ -23,7 +23,7 @@ def exact_cos_bounds_from_u2(u2: sp.Rational, half_order: int = 8) -> tuple[sp.R
     Valid whenever u^2 < (2*k+1)*(2*k+2) from the first truncated term onward
     (here u^2 < 3, so terms decrease strictly from k=1 onward).
     """
-    assert sp.Rational(0) < u2 < sp.Rational(4)
+    assert sp.Rational(0) < u2 < sp.Rational(8)
     # Odd truncation k = 2*half_order - 1 gives strict lower bound;
     # Even truncation k = 2*half_order gives strict upper bound.
     total = sp.Rational(0)
@@ -184,13 +184,29 @@ def verify_tetrahedral_exact() -> dict:
     assert sp.Rational(0) < z_lower_at_yhi
     assert A_z.subs(z, z_lower_at_yhi) > 1
 
+    # Exact A(1/3) = 320/81 and second zero A(z_1) = 3 on (0, pi/(2*sqrt(3)))
+    assert A_z.subs(z, sp.Rational(1, 3)) == sp.Rational(320, 81)
+    z1_lo = sp.Rational(30019, 100000)
+    z1_hi = sp.Rational(30020, 100000)
+    assert A_z.subs(z, z1_lo) < 3
+    assert A_z.subs(z, z1_hi) > 3
+    y1_lo = sp.Rational(72170, 100000)
+    y1_hi = sp.Rational(72171, 100000)
+    cos_lo_y1lo, _ = exact_cos_bounds_from_u2(12 * y1_lo ** 2, half_order=12)
+    assert A_z.subs(z, (1 - cos_lo_y1lo) / 6) < 3
+    _, cos_hi_y1hi = exact_cos_bounds_from_u2(12 * y1_hi ** 2, half_order=12)
+    assert A_z.subs(z, (1 - cos_hi_y1hi) / 6) > 3
+
     return {
         "common_trace": str(expected_tr),
         "A_z": str(A_z),
+        "A_at_one_third": str(sp.Rational(320, 81)),
         "lambda_series_O14": str(expected_lam_ser),
         "mass_series_O8": str(expected_m_ser),
         "z0_exact_bracket": [str(z_lo_rat), str(z_hi_rat)],
         "y0_exact_bracket": [str(y_lo), str(y_hi)],
+        "z1_exact_bracket": [str(z1_lo), str(z1_hi)],
+        "y1_exact_bracket": [str(y1_lo), str(y1_hi)],
         "anti_automorphism_verified": True,
         "all_24_orders_verified": True,
     }

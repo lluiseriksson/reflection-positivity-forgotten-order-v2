@@ -29,6 +29,9 @@ import HausdorffCertificates
 #print axioms TetrahedralCertificate.tetrahedral_A_derivative_pos
 #print axioms TetrahedralCertificate.tetrahedral_root_bracket_lo
 #print axioms TetrahedralCertificate.tetrahedral_root_bracket_hi
+#print axioms TetrahedralCertificate.tetrahedral_A_at_one_third
+#print axioms TetrahedralCertificate.tetrahedral_second_root_bracket_lo
+#print axioms TetrahedralCertificate.tetrahedral_second_root_bracket_hi
 
 #print axioms HausdorffCertificates.hankel_spectral_identity
 #print axioms HausdorffCertificates.upper_localizer_identity

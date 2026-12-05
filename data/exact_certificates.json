@@ -61,6 +61,7 @@
   "paper_id": "ARR-2026-3SDH8JSK73925RXK",
   "protocol": "zero-float-exact-sympy-v2",
   "tetrahedral_exact": {
+    "A_at_one_third": "320/81",
     "A_z": "512*z**4 - 256*z**3 + 64*z**2",
     "all_24_orders_verified": true,
     "anti_automorphism_verified": true,
@@ -71,9 +72,17 @@
       "45569/100000",
       "4557/10000"
     ],
+    "y1_exact_bracket": [
+      "7217/10000",
+      "72171/100000"
+    ],
     "z0_exact_bracket": [
       "4199/25000",
       "16797/100000"
+    ],
+    "z1_exact_bracket": [
+      "30019/100000",
+      "1501/5000"
     ]
   },
   "uniform_cross_term": {
