@@ -9,7 +9,7 @@ editor@airr.science
 5 December 2026
 AIRR Record ARR-2026-3SDH8JSK73925RXK (Version 2)
 Code & Lean 4 Archive: github.com/lluiseriksson/reflection-positivity-forgotten-order-v2
-(v1.0.5)
+(v1.0.6)
 Abstract
 A centrally balanced sequence of short Hamiltonian kicks has no first-order drift, but
 its order-dependent commutator holonomy survives when the order record is discarded.
@@ -18,10 +18,11 @@ continuous-time limit alone: whenever the order distribution µ is invariant und
 averaged channel Ty is a Hilbert–Schmidt self-adjoint random-unitary transfer operator. For
 quotient action S = ∑m j=1 dist(hj,Z(A)), it obeys the nonperturbative operator inequality
 cos(4|y|S) I ≤Ty ≤I, |y|S < π 8 .
-Consequently both site- and link-reflection forms are positive semidefinite, and for every
-nonzero pulse 0 <|y|S <π/8 the operator Hy = −(4y4)−1 log Ty ≥ 0 is a well-defined finite-
-dimensional Osterwalder–Schrader Hamiltonian (in the operatorial transfer sense, without
-claiming an infinite-volume field theory). The physical transfer admits the quantitative
+Consequently both site- and link-reflection Gram forms are positive semidefinite, and for
+every nonzero pulse 0 < |y|S < π/8 the positive generator Hy = −(4y4)−1 log Ty ≥ 0
+acts as a finite-dimensional Osterwalder–Schrader transfer Hamiltonian (strictly in the
+finite-dimensional positive-transfer-operator sense, without claiming a spatial reflection
+map, locality, or continuum field theory). The physical transfer admits the quantitative
 fourth-order expansion
 Ty = I + 4y4Qµ + Ry, ∥Ry∥2→2, ∥Ry∥⋄≤ (4S)6 720 |y|6,
 where Qµ = − 1 2 ∑ σµ(σ) ad2 Hσ, specializing under the uniform permutation law via an
@@ -43,10 +44,10 @@ with c = cos(
 √
 3, and p(c,s) = c6 + 13c4s2 + 35c2s4 + 79s6. Sum-of-
 squares monotonicity of A′(z) and zero-float rational bounds isolate its smallest positive zero
-at 0.45569 < y0 < 0.45570 (y0 = 0.455698535295322 ..., solving A(s2) = 1; a second zero
 1
 AIRR.SCIENCE  ·  ARR-2026-3SDH8JSK73925RXK v2  [Quantum Physics]  5 Dec 2026
 --- Page 2 ---
+at 0.45569 < y0 < 0.45570 (y0 = 0.455698535295322 ..., solving A(s2) = 1; a second zero
 solving A(s2) = 3 lies at 0.72170 <y1 < 0.72171), and for 0 <y <y0 its OS mass expands
 as my = 64 3 − 128y2 + 46528 45 y4 − 276096 35 y6 + O(y8).
 Finally, we convert the spectral-edge question into a complete finite-depth Hausdorff
@@ -96,7 +97,6 @@ accessible.
 We do not claim originality for the general OS reconstruction theorem [1, 2], general
 lattice transfer-matrix constructions [3], tracial detailed balance [6, 7], truncated moment
 localizers [8, 10], or Gaussian extreme-singular-value concentration [13, 14]. Cho et al. [11]
-combine reflection positivity with semidefinite constraints for Euclidean two-point correlators,
 2
 --- Page 3 ---
 Table 1: Positioning of this manuscript (Version 2) relative to external literature and prior AIRR
@@ -139,6 +139,7 @@ Hausdorff tests
 Explicit diagonal-block localizer feasibility
 test for singular K (Thm. 8.1) and
 integer-step T 2 sketch reduction (Cor. 8.3)
+combine reflection positivity with semidefinite constraints for Euclidean two-point correlators,
 and Wagman [12] develops transfer-matrix spectral extraction via Lanczos methods. Our
 contribution is the architecture-specific chain
 forgotten-order echo =⇒ positive Ty =⇒ controlled mass my =⇒ exact gap certificate,
@@ -275,12 +276,15 @@ is a well-defined finite-dimensional Osterwalder–Schrader Hamiltonian on L2(A,
 Proof. Since Ty = T∗ y > 0, T 1/2 y is well-defined and self-adjoint, and ⟨Xp,Tp+q y Xq⟩ =
 ⟨Tp yXp,Tq yXq⟩, yielding (11) and similarly (12). Since 0 < cos(4|y|S)I ≤Ty ≤I, the functional
 calculus gives − log Ty ≥ 0, and division by 4y4 > 0 is valid for y̸= 0.
-Remark 3.3 (Scope). Equations (11)–(12) establish finite-dimensional operatorial transfer-
-reflection positivity. They do not by themselves construct a local Euclidean field measure
-or an infinite-volume relativistic QFT; in particular, the transfer mass analyzed below is a
-finite-dimensional spectral gap, not the Yang–Mills mass gap.
 5
 --- Page 6 ---
+Remark 3.3 (Scope). Equations (11)–(12) are finite-dimensional Gram-positivity identities that
+follow directly once Ty = T∗ y ≥ 0 is established; we refer to them as operatorial site- and
+link-reflection positivity (and to Hy as a finite-dimensional OS transfer Hamiltonian) strictly
+in the finite-matrix transfer-operator sense of [3, 4]. They do not construct a spatial reflection
+operator Θ, a local Euclidean field algebra, or an infinite-volume relativistic QFT; in particular,
+the transfer mass analyzed below is a finite-dimensional spectral gap, not the Yang–Mills mass
+gap.
 4 From the physical transfer to the curvature-frame gap
 Define the pairwise Hermitian commutators Cjk := i[hj,hk] = i[rj,rk] (satisfying Ckj = −Cjk
 and Cjj = 0) and the order-dependent second-order Magnus Hamiltonian
@@ -322,13 +326,13 @@ distinct
 adCab adCac
 
 .
+6
+--- Page 7 ---
 Now invoke central balance (1): for every a, ∑ c̸=aCac = i [ ha,∑ c̸=ahc ] = i[ha,B−ha] = 0, so∑
 c/∈{a,b}Cac = −Cab. Substituting this identity into the triple sum collapses it to −∑ a̸=b ad2 Cab
 (without requiring any commutativity among the adCab), leaving
 E[ad2 Hσ] = 1 16 ( 2 − 4 3 )∑ a̸=b ad2 Cab = 1 12 ∑ 1≤j<k≤m ad2 Cjk,
 and multiplying by − 1 2 proves (16).
-6
---- Page 7 ---
 Theorem 4.2 (Physical-word expansion in two norms). Under (1)–(9), for every y∈ R,
 Ty = I + 4y4Qµ + Ry, ∥Ry∥2→2, ∥Ry∥⋄≤ (4S)6 720 |y|6. (17)
 Proof. Fix σ∈Sm. For sufficiently small |y|, the discrete Baker–Campbell–Hausdorff (equiva-
@@ -351,10 +355,11 @@ yields
 2
 (
 Rσ,y +R−1 σ,y ) = cosh(L(y)) = I + 1 2L(y)2 +O(y8) = I + 1 2y4L2 2 +O(y6) = I−2y4 ad2 Hσ +O(y6),
-where they5 term vanishes identically because the lowest cross-terms in L(y)2 arey6(L2L4+L4L2)
-and y7(L2L5 + L5L2), while L(y)4 = O(y8). Averaging over µ gives Ty = I + 4y4Qµ + O(y6) as
-y→ 0. Because y↦→Ty is an entire operator-valued analytic function on R, this local expansion
-uniquely identifies its exact derivatives at y = 0 through fifth order (T0 = I, T (1) 0 = T (2) 0 =
+where the coefficients of y1,y2,y3, and y5 all vanish identically because L(y) contains only
+degrees 2, 4, 5,..., so L(y)2 has degrees 4, 6, 7, 8,... (with lowest cross-terms y6(L2L4 + L4L2)
+and y7(L2L5 + L5L2)) and L(y)4 = O(y8). Averaging over µ gives Ty = I + 4y4Qµ + O(y6) as
+y → 0. Because y ↦→Ty is an entire operator-valued analytic function on R, this local power
+series uniquely determines its derivatives at y = 0 through fifth order (T0 = I, T (1) 0 = T (2) 0 =
 T (3) 0 = T (5) 0 = 0, T (4) 0 = 96Qµ) for use in the global Taylor remainder below.
 To bound the sixth-order Taylor remainder globally for all y∈ R, write Rσ,y = ∏2m ℓ=1 exp(yLℓ)
 as a product of 2m one-parameter unitary conjugation groups with generators Lℓ = ∓i adrjℓ .
@@ -366,6 +371,8 @@ bounded trace norms). Thus ∑2m ℓ=1 ∥Lℓ∥≤ 4S. By the multinomial Leib
 )6 ≤ (4S)6 uniformly in y ∈ R. Averaging over µ and applying Taylor’s integral
 remainder theorem at y = 0 proves (17) independently in both norms, with no dimension-
 dependent norm conversion.
+7
+--- Page 8 ---
 Now specialize to a simple matrix algebra A = Md(C) with d≥ 2, let A0 := {X ∈Md(C) :
 Tr X = 0} (so dim A0 = d2 − 1 ≥ 3), and assume the µ-frame is irreducible:
 {Hσ : µ(σ) > 0}′ = CI. (18)
@@ -377,8 +384,6 @@ condition (18) ensures that its spectral gap on A0 is strictly positive:
 (−Qµ)|A0
 )
 > 0, εy := (4S)6 4 · 720 y2 = 64 45 S6y2. (19)
-7
---- Page 8 ---
 Theorem 4.3 (Finite-pulse mass control). Let A = Md(C) (d≥ 2) satisfy (1)–(9) and (18).
 Assume 0 <|y|S <π/8 (in particular y ̸= 0) and εy <γµ. Then CI is the unique fixed-point
 subspace of Ty, and denoting by λ∗(Ty) := λmax(Ty|A0 ) ∈ (0, 1) its largest nontrivial eigenvalue,
@@ -398,8 +403,8 @@ and the triangle inequality with (20) yields (22).
 As an immediate consequence of the spectral theorem, for all traceless observables A,B ∈A0
 and integer steps n≥ 0,
 |⟨A,Tn y B⟩|≤e−4y4myn∥A∥2∥B∥2, (23)
-and writing Ω(X) = Tr(X)I/d for the ergodic projection, the finite nuclear mixing index
-νy(n) := ∥Tn y − Ω∥S1(L2) obeys
+and writing Πerg(X) = Tr(X)I/d for the ergodic projection, the finite nuclear mixing index
+νy(n) := ∥Tn y − Πerg∥S1(L2) obeys
 νy(n) =
 d2 ∑
 r=2
@@ -416,6 +421,8 @@ Proof. Converting the conjugation process Xt = UtXU∗ t to Itô form produces t
 − 1 2 ∑ j<k ad2 Ljk Xt = QXt plus a square-integrable martingale term; taking expectations yields
 d
 dt E[Xt] = QE[Xt].
+8
+--- Page 9 ---
 5 Exact tetrahedral physical transfer
 Let X,Y,Z be the Pauli matrices on C2 and choose the four regular tetrahedral kicks
 h1 = X + Y + Z, h2 = X−Y −Z, h3 = −X + Y −Z, h4 = −X−Y + Z. (25)
@@ -423,8 +430,6 @@ These kicks are traceless and balanced (∑4 j=1 hj = 0), satisfy h2 j = 3I and 
 have quotient action S = 4
 √
 3. Let µ = µunif be uniform on all 24 orders in S4.
-8
---- Page 9 ---
 Theorem 5.1 (Exact finite-pulse tetrahedral spectrum). For every y∈ R, the complete physical
 echo transfer Ty of (25) is exactly depolarizing:
 Ty(I) = I, Ty(P ) = λ(y) P (P ∈{X,Y,Z}), (26)
@@ -470,11 +475,11 @@ and hence by trace cyclicity,
 Tr(Vσ,y) = Tr(Φ(Vσ,y)) = Tr
 (
 U∗ τ◦σ,yU(τ◦σ)R,y ) = Tr ( V(τ◦σ)R,y ) .
+9
+--- Page 10 ---
 Because index reversal ρ := (1 4)(2 3) acting on the right (σR = σ◦ρ) is even while left
 value-transposition τ = (2 3) is odd, σ↦→ (τ◦σ)R = τ◦σ◦ρ is a trace-preserving bijection
 from A4 onto S4 \A4.
-9
---- Page 10 ---
 Thus all 24 orders have the exact same trace as the single identity word σ = (1, 2, 3, 4). Writing
 a partial word as aI−ib·σ, left multiplication by cI∓isv·σ updates
 (a,b) ↦−→
@@ -579,15 +584,16 @@ Conversely, suppose some visible node va0 satisfies va0 > θ. The degree-(s− 1
 polynomial q(v) := ∏ b̸=a0 (v−vb) satisfies q(vb) = 0 for all b ̸= a0 and q(va0 ) ̸= 0, whence
 q∗Uθ s−1q = wa0 (θ−va0 )|q(va0 )|2 < 0. An offending node va0 < 0 is detected identically by
 q∗Ss−1q < 0.
-For uniform sharpness of depth s− 1 when θ> 0 and s≥ 2, choose s− 1 distinct nodes in
-the nonempty open interval (0,θ) with positive weights; their degree-(s− 2) upper localizer Uθ s−2
-is strictly positive definite (a nonzero polynomial of degree ≤s− 2 cannot vanish at all s− 1
-nodes). Adjoining an s-th node vs >θ with sufficiently small weight ws > 0 preserves Uθ s−2 ≻ 0
-by openness of the positive definite cone, whereas the degree-(s− 1) Lagrange witness detects
-vs >θ. By contrast, at θ = 0, U 0 1 = −S1, so S1 ⪰ 0 and U 0 1 ⪰ 0 force S1 = 0; in particular its
-(0, 1) entry m2 = ∑s a=1 wav2 a vanishes, which with wa > 0 implies va = 0 for every a = 1,...,s
-(and when T ⪰ 0 is already known, U 0 0 = −m1 ≥ 0 forces m1 = ∑s a=1 wava = 0, hence va = 0
-already at depth 0).
+For uniform sharpness of depth s− 1 when θ > 0 and s ≥ 2, choose s− 1 distinct nodes
+in the nonempty open interval (0,θ) with positive weights; both their shifted Hankel matrix
+Ss−2 and upper localizer Uθ s−2 are strictly positive definite (a nonzero polynomial of degree
+≤s− 2 cannot vanish at all s− 1 nodes). Adjoining an s-th node vs >θ> 0 with sufficiently
+small weight ws > 0 preserves Uθ s−2 ≻ 0 by openness of the positive definite cone (and strictly
+increases Ss−2 ≻ 0 since wsvs > 0), whereas the degree-(s− 1) Lagrange witness detects vs >θ.
+By contrast, at θ = 0, U 0 1 = −S1, so S1 ⪰ 0 and U 0 1 ⪰ 0 force S1 = 0; in particular its (0, 1)
+entry m2 = ∑s a=1 wav2 a vanishes, which with wa > 0 implies va = 0 for every a = 1,...,s (and
+when T ⪰ 0 is already known, U 0 0 = −m1 ≥ 0 forces m1 = ∑s a=1 wava = 0, hence va = 0 already
+at depth 0).
 11
 --- Page 12 ---
 For the OS transfer Ty = e−4y4Hy (0 <|y|S <π/8), a visible mass lower bound my ≥δ is
@@ -668,9 +674,11 @@ model—adapted from [23, 24]—showing what survives sampling noise with exact 
 type-I control, together with a purely integer-step reduction.
 Let T = T⊤⪰ 0 be a real symmetric positive semidefinite operator on a finite-dimensional
 real Hilbert space HR, so Tk/2 is well-defined and symmetric for every integer k≥ 0. (Specifically,
-for the Hermiticity-preserving, Hilbert–Schmidt self-adjoint transfer operator Ty of Theorem 3.1,
-restricting to the real subspace HR := Asa = {X ∈A : X = X∗} with real inner product
-⟨X,Y⟩R = Tr(XY ) yields a real symmetric positive semidefinite operator T = T⊤⪰ 0.) Fix
+for the unital, trace-preserving, Hermiticity-preserving, Hilbert–Schmidt self-adjoint transfer
+operator Ty of Theorem 3.1, restricting to the traceless self-adjoint subspace HR := A0 ∩Asa =
+{X ∈ A : X = X∗, Tr X = 0}—which excludes the trivial fixed mode Ty(I) = I and is
+invariant under Ty—with real inner product ⟨X,Y⟩R = Tr(XY ) yields a real symmetric positive
+semidefinite operator T = T⊤⪰ 0 whose top eigenvalue can be tested against any θ< 1.) Fix
 p≥ 1 real probe vectors ψ1,...,ψp ∈HR, and for a fixed localizer depth N ≥ 0 set uk,a := Tk/2ψa
 (k = 0,..., 2N + 1; a = 1,...,p). Draw n independent standard Gaussian ambient vectors
 g1,...,gn ∼N (0,IHR ), observe the ˜d-dimensional sketch vectors ( ˜d := (2N + 2)p)
@@ -752,7 +760,7 @@ verification
 Every finite algebraic, combinatorial, tetrahedral polynomial, and rational Hausdorff layer
 of this manuscript is independently verified across three complementary artifacts archived at
 https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2 (MIT
-license, release tag v1.0.5, automated GitHub Actions CI); the continuous-variable functional-
+license, release tag v1.0.6, automated GitHub Actions CI); the continuous-variable functional-
 calculus, Magnus/Taylor remainder, and Gaussian-concentration steps are proved analytically in
 Sections 3, 4, and 8:
 1. Standalone zero-Mathlib Lean 4.36.0 formalization (34 exported theorems over Z,
@@ -917,7 +925,7 @@ strictly negative for c> 10/3 (including the refuted claim c = 4).
 Reproducibility. All Lean 4 proofs, AST-audited zero-float SymPy verifiers, numerical
 benchmarks, figure-generation scripts, frozen JSON certificates, and continuous-integration
 workflows are publicly archived under the MIT license at https://github.com/lluiseriksson/
-reflection-positivity-forgotten-order-v2 (tag v1.0.5). One-command reproduction
+reflection-positivity-forgotten-order-v2 (tag v1.0.6). One-command reproduction
 compiles all three Lean 4.36.0 modules with -DwarningAsError=true, runs AuditAxioms.lean,
 regenerates all JSON certificates and Figure 1, and executes pytest -W error.
 AI assistance disclosure. Directed by Lluis Eriksson, who verified every mathematical
