@@ -1,0 +1,43 @@
+/-
+  AuditAxioms.lean
+  Prints axioms for every exported theorem across all three standalone Lean 4 modules.
+  Must contain ONLY standard Lean core axioms (propext, Classical.choice, Quot.sound)
+  with ZERO sorryAx, ZERO Lean.ofReduceBool, ZERO Lean.trustCompiler, ZERO custom axioms.
+-/
+import ReflectionPositivityCore
+import TetrahedralCertificate
+import HausdorffCertificates
+
+#print axioms ReflectionPositivityCore.site_reflection_identity
+#print axioms ReflectionPositivityCore.site_reflection_nonneg
+#print axioms ReflectionPositivityCore.link_reflection_identity
+#print axioms ReflectionPositivityCore.link_reflection_nonneg
+#print axioms ReflectionPositivityCore.uniform_triple_cov_same_first
+#print axioms ReflectionPositivityCore.uniform_triple_cov_chain
+#print axioms ReflectionPositivityCore.uniform_disjoint_cov_zero
+#print axioms ReflectionPositivityCore.s4_noncomm_central_balance_reduction
+#print axioms ReflectionPositivityCore.sixth_order_remainder_constant
+#print axioms ReflectionPositivityCore.nonneg_le_iff_sq_le
+
+#print axioms TetrahedralCertificate.expectedScalar_factors
+#print axioms TetrahedralCertificate.tetrahedral_all_24_traces_equal
+#print axioms TetrahedralCertificate.tetrahedral_bloch_isotropy_and_eigenvalue
+#print axioms TetrahedralCertificate.tetrahedral_anti_automorphism_action
+#print axioms TetrahedralCertificate.tetrahedral_scalar_equals_one_minus_half_A
+#print axioms TetrahedralCertificate.tetrahedral_factorization_hom
+#print axioms TetrahedralCertificate.tetrahedral_A_derivative_sos
+#print axioms TetrahedralCertificate.tetrahedral_A_derivative_pos
+#print axioms TetrahedralCertificate.tetrahedral_root_bracket_lo
+#print axioms TetrahedralCertificate.tetrahedral_root_bracket_hi
+
+#print axioms HausdorffCertificates.hankel_spectral_identity
+#print axioms HausdorffCertificates.upper_localizer_identity
+#print axioms HausdorffCertificates.hausdorff_sufficiency
+#print axioms HausdorffCertificates.hausdorff_necessity_witness
+#print axioms HausdorffCertificates.four_kick_frame_matrix_exact
+#print axioms HausdorffCertificates.four_kick_spectrum_exact
+#print axioms HausdorffCertificates.four_kick_resolvent_moments_exact
+#print axioms HausdorffCertificates.four_kick_localizer_true_entries
+#print axioms HausdorffCertificates.four_kick_true_gap_psd
+#print axioms HausdorffCertificates.four_kick_false_gap_refuted
+#print axioms HausdorffCertificates.nonnormal_resolvent_trace_blind

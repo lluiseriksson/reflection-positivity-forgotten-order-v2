@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software or formalization, please cite the accompanying AIRR manuscript."
+type: software
+title: "Reflection Positivity and Exact Gap Certificates from Forgotten Quantum Order (v2 Verification Bundle)"
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+    email: editor@airr.science
+    affiliation: "Independent Researcher, Östersund, Sweden"
+version: 1.0.0
+date-released: "2026-12-05"
+license: MIT
+url: "https://airr.science/papers/ARR-2026-3SDH8JSK73925RXK/"
+repository-code: "https://github.com/lluiseriksson/reflection-positivity-forgotten-order-v2"

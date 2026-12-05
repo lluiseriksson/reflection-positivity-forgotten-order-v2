@@ -1,0 +1,102 @@
+{
+  "four_kick_rational": {
+    "G": [
+      [
+        "4",
+        "2/3",
+        "2/3"
+      ],
+      [
+        "2/3",
+        "4",
+        "2/3"
+      ],
+      [
+        "2/3",
+        "2/3",
+        "4"
+      ]
+    ],
+    "U1_theta_1_3": [
+      [
+        "-57/7744",
+        "-2457/681472"
+      ],
+      [
+        "-2457/681472",
+        "-94905/59969536"
+      ]
+    ],
+    "U1_theta_3_8": [
+      [
+        "27/1936",
+        "81/21296"
+      ],
+      [
+        "81/21296",
+        "243/234256"
+      ]
+    ],
+    "U1_theta_3_8_det": "0",
+    "invisible_counterexample_verified": true,
+    "moments_b0_to_b4": [
+      "45/88",
+      "1377/7744",
+      "42849/681472",
+      "1351809/59969536",
+      "43116705/5277319168"
+    ],
+    "nonnormal_counterexample_verified": true,
+    "spectrum": {
+      "10/3": 2,
+      "16/3": 1
+    },
+    "witness_q": [
+      "-8/3",
+      "88/9"
+    ],
+    "witness_value": "-1/64",
+    "x0": "2"
+  },
+  "paper_id": "ARR-2026-3SDH8JSK73925RXK",
+  "protocol": "zero-float-exact-sympy-v2",
+  "tetrahedral_exact": {
+    "A_z": "512*z**4 - 256*z**3 + 64*z**2",
+    "all_24_orders_verified": true,
+    "anti_automorphism_verified": true,
+    "common_trace": "2*c**8 + 24*c**6*s**2 + 44*c**4*s**4 + 88*c**2*s**6 - 158*s**8",
+    "lambda_series_O14": "53662208*y**12/525 - 1274368*y**10/105 - 7424*y**8/15 + 512*y**6 - 256*y**4/3 + 1",
+    "mass_series_O8": "-276096*y**6/35 + 46528*y**4/45 - 128*y**2 + 64/3",
+    "y0_exact_bracket": [
+      "45569/100000",
+      "4557/10000"
+    ],
+    "z0_exact_bracket": [
+      "4199/25000",
+      "16797/100000"
+    ]
+  },
+  "uniform_cross_term": {
+    "cov_chain": "-1/3",
+    "cov_same_first": "1/3",
+    "s4_noncomm_gram": [
+      [
+        24,
+        8,
+        -8
+      ],
+      [
+        8,
+        24,
+        8
+      ],
+      [
+        -8,
+        8,
+        24
+      ]
+    ],
+    "sixth_order_eps_coeff": "64/45",
+    "uniform_prefactor": "-1/24"
+  }
+}

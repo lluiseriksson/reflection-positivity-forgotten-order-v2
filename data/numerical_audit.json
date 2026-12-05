@@ -1,0 +1,32 @@
+{
+  "paper_id": "ARR-2026-3SDH8JSK73925RXK",
+  "protocol": "deterministic-numerical-audit-v2",
+  "random_balanced_loops": {
+    "max_self_adjoint_error": 8.552822921909216e-17,
+    "max_sixth_order_remainder_ratio": 0.0016174694239878972,
+    "min_cosine_bound_margin": 0.00364820031394808,
+    "min_link_gram_eigenvalue": 0.003681987961548344,
+    "min_site_gram_eigenvalue": 0.0036820372701361396,
+    "n_trials": 128,
+    "seed": 20261205
+  },
+  "tetrahedral_sweep": {
+    "mass_convergence_loglog_slope": 1.9949168787445255,
+    "max_operator_error": 1.2806414247197461e-15,
+    "n_pulses": 48,
+    "universal_window_y_max": 0.05668123013231931,
+    "y0_numeric": 0.455698535295322
+  },
+  "wishart_loewner": {
+    "K_rank": 2,
+    "a_factor": 0.6547816246771123,
+    "alpha": 0.05,
+    "b_factor": 1.7123694522085124,
+    "d": 4,
+    "empirical_coverage_half_step_singular_K": 1.0,
+    "empirical_coverage_integer_step_T2_singular_K": 1.0,
+    "eta": 0.23581015157406196,
+    "n_mc": 400,
+    "n_samples": 400
+  }
+}
